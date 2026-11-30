@@ -28,7 +28,7 @@ from src.momentum import (  # noqa: E402
 from src.nse_mcp import NseMcpClient  # noqa: E402
 from src.paper_bot import (  # noqa: E402
     build_forward_tape_entry,
-    update_forward_tape,
+    update_forward_tape_batch,
     update_paper_ledger,
 )
 from src.regime import (  # noqa: E402
@@ -123,7 +123,8 @@ def _sync_live_nse_quotes(adj_df: pd.DataFrame, raw_df: pd.DataFrame, vol_df: pd
                 except Exception:
                     pass
 
-    # Append new trading day row or patch missing nulls on nse_date
+    # Append new trading day row or overwrite today's Yahoo preliminary price with official settled NSE close
+    prefer_nse = nse_date >= last_cached
     if nse_date > last_cached:
         telemetry["appended_date"] = nse_date
         adj_df.loc[nse_date, :] = np.nan
@@ -139,7 +140,7 @@ def _sync_live_nse_quotes(adj_df: pd.DataFrame, raw_df: pd.DataFrame, vol_df: pd
         if not isinstance(q, dict) or str(q.get("date", ""))[:10] != target_dt:
             continue
         cl = float(q.get("close") or 0.0)
-        if cl > 0 and (nse_date > last_cached or pd.isna(raw_df.loc[target_dt, sym])):
+        if cl > 0 and (prefer_nse or pd.isna(raw_df.loc[target_dt, sym])):
             raw_df.loc[target_dt, sym] = cl
             adj_df.loc[target_dt, sym] = cl
             if q.get("volume"):
@@ -151,19 +152,20 @@ def _sync_live_nse_quotes(adj_df: pd.DataFrame, raw_df: pd.DataFrame, vol_df: pd
         q = quotes.get(etf)
         if isinstance(q, dict) and str(q.get("date", ""))[:10] == target_dt:
             cl = float(q.get("close") or 0.0)
-            if cl > 0 and (nse_date > last_cached or pd.isna(bench_df.loc[target_dt, etf])):
+            if cl > 0 and (prefer_nse or pd.isna(bench_df.loc[target_dt, etf])):
                 bench_df.loc[target_dt, etf] = cl
 
-    # Fill India VIX & Nifty Midcap 150 from mood / index history on target_dt if missing
-    if nse_date > last_cached and telemetry.get("mood_ok"):
+    # Fill India VIX & Nifty Midcap 150 from mood / index history on target_dt (including same-day settled overwrite)
+    if prefer_nse and telemetry.get("mood_ok"):
         vix_info = telemetry["mood"].get("india_vix") or {}
-        if vix_info.get("level"):
+        if vix_info.get("level") and str(telemetry["mood"].get("date", ""))[:10] == target_dt:
             bench_df.loc[target_dt, "INDIA_VIX"] = float(vix_info["level"])
     idx_data = (telemetry.get("index_history") or {}).get("data") or []
     if idx_data and "NIFTY_MIDCAP_150" in bench_df.columns:
-        last_bar = idx_data[-1]
-        if str(last_bar.get("date", ""))[:10] == target_dt and last_bar.get("close"):
-            bench_df.loc[target_dt, "NIFTY_MIDCAP_150"] = float(last_bar["close"])
+        for bar in idx_data:
+            bdt = str(bar.get("date", ""))[:10]
+            if bdt in bench_df.index and bar.get("close") and ((bdt == target_dt and prefer_nse) or pd.isna(bench_df.loc[bdt, "NIFTY_MIDCAP_150"])):
+                bench_df.loc[bdt, "NIFTY_MIDCAP_150"] = float(bar["close"])
 
     return telemetry
 
@@ -229,13 +231,95 @@ def _extract_regime_triggers(feat: pd.DataFrame, alloc_series: pd.Series) -> lis
     return triggers
 
 
+def _weekdays_between(d1_str: str, d2_str: str) -> int:
+    try:
+        d1 = pd.Timestamp(d1_str).date()
+        d2 = pd.Timestamp(d2_str).date()
+    except Exception:
+        return 0
+    if d2 <= d1:
+        return 0
+    return int(np.busday_count(d1.isoformat(), d2.isoformat()))
+
+
+def build_retrospective_tape_entries(
+    adj_df: pd.DataFrame,
+    raw_df: pd.DataFrame,
+    bench_df: pd.DataFrame,
+    scores: dict[str, pd.DataFrame],
+    feat: pd.DataFrame,
+    mf_diag: pd.DataFrame,
+    reg_dd15: pd.Series,
+    reg_dd75: pd.Series,
+    reg_dd50: pd.Series,
+    corp_actions: list[dict[str, Any]] | None,
+    etf_symbols: list[str],
+    tape_obj: dict[str, Any] | None,
+) -> list[dict[str, Any]]:
+    """Build chronological forward-tape entries for every missed trading day after forward_tape's last_date."""
+    all_dates = [str(d) for d in adj_df.index]
+    if not all_dates:
+        return []
+    last_dt = all_dates[-1]
+
+    if tape_obj and isinstance(tape_obj.get("days"), list) and tape_obj["days"]:
+        existing_dates = {str(d.get("date")) for d in tape_obj["days"]}
+        prev_last = max(existing_dates)
+        target_dates = [dt for dt in all_dates if dt > prev_last and dt not in existing_dates]
+    else:
+        target_dates = [last_dt]
+
+    if not target_dates:
+        return []
+
+    raw_live = raw_df.ffill(limit=5)
+    adj_live = adj_df.ffill(limit=2)
+    ma50_all = adj_live.rolling(50, min_periods=30).mean()
+
+    entries: list[dict[str, Any]] = []
+    for dt in target_dates:
+        dt_listing = compute_listing_days(adj_df.loc[:dt])
+        dt_tg = get_trend_gold_status(bench_df.loc[:dt])
+        dt_cas = [ev for ev in (corp_actions or []) if str(ev.get("date", ""))[:10] == dt]
+        entries.append(
+            build_forward_tape_entry(
+                date_str=dt,
+                raw_last=raw_live.loc[dt],
+                bench_df=bench_df.loc[:dt],
+                etf_symbols=etf_symbols,
+                ma50_last=ma50_all.loc[dt],
+                adj_last=adj_live.loc[dt],
+                scores=scores,
+                mf_diag_row=mf_diag.loc[dt],
+                tg_status=dt_tg,
+                reg_dd15_val=float(reg_dd15.loc[dt]),
+                reg_dd75_val=float(reg_dd75.loc[dt]),
+                reg_dd50_val=float(reg_dd50.loc[dt]),
+                ew_index_val=float(feat.loc[dt, "ew_index"]),
+                corp_actions=dt_cas,
+                listing_days=dt_listing,
+            )
+        )
+    return entries
+
+
 def build_live_state() -> dict[str, Any]:
     strategy_cfg = json.loads((REPO_ROOT / "config" / "strategy.json").read_text())
     univ = load_universe(REPO_ROOT, refresh=False)
     symbols = univ["Symbol"].astype(str).tolist()
 
-    # Load cache if available, otherwise bootstrap from Yahoo Finance
+    # Load cache if available, automatically refreshing multi-day gaps from Yahoo Finance if local cache fell >1 weekday behind NSE
     data = fetch_and_cache_all(REPO_ROOT, range_str="10y", refresh=False)
+    cache_last = str(data["adj"].index[-1]) if not data["adj"].empty else ""
+    try:
+        mood_probe = NseMcpClient(timeout=10.0).get_market_mood("today")
+        mood_dt = str((mood_probe or {}).get("date", ""))[:10]
+        if mood_dt > cache_last and _weekdays_between(cache_last, mood_dt) > 1:
+            print(f"Cache behind by {_weekdays_between(cache_last, mood_dt)} weekdays ({cache_last} -> {mood_dt}); refreshing Yahoo history...")
+            data = fetch_and_cache_all(REPO_ROOT, range_str="10y", refresh=True)
+    except Exception:
+        pass
+
     adj_df, raw_df, vol_df, bench_df = data["adj"].copy(), data["raw"].copy(), data["vol"].copy(), data["bench"].copy()
 
     nse_telemetry = _sync_live_nse_quotes(adj_df, raw_df, vol_df, bench_df, symbols)
@@ -638,31 +722,46 @@ def build_live_state() -> dict[str, Any]:
     safe_payload = sanitize_for_json(payload)
     out_path = REPO_ROOT / "data" / "live_state.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(safe_payload, indent=2, allow_nan=False))
+    if out_path.exists():
+        try:
+            prev_live = json.loads(out_path.read_text())
+            prev_cmp = {k: v for k, v in prev_live.items() if k != "generated_at_utc"}
+            curr_cmp = {k: v for k, v in safe_payload.items() if k != "generated_at_utc"}
+            if prev_cmp == curr_cmp and prev_live.get("generated_at_utc"):
+                safe_payload["generated_at_utc"] = prev_live["generated_at_utc"]
+        except Exception:
+            pass
+    out_text = json.dumps(safe_payload, indent=2, allow_nan=False)
+    if not out_path.exists() or out_path.read_text() != out_text:
+        out_path.write_text(out_text)
     print(f"Wrote {out_path} (as_of={last_dt}, stocks={len(universe_scores)}, regime={safe_payload['regime']['state']})")
 
-    # Build/append compact daily forward tape & step autonomous Paper Trading Bot ledgers (idempotent)
-    adj_last = adj_df.ffill(limit=2).loc[last_dt] if last_dt in adj_df.index else adj_df.ffill(limit=2).iloc[-1]
-    tape_entry = build_forward_tape_entry(
-        date_str=last_dt,
-        raw_last=raw_last,
-        bench_df=bench_df,
-        etf_symbols=TRACKED_ETFS,
-        ma50_last=ma50_last,
-        adj_last=adj_last,
-        scores=scores,
-        mf_diag_row=mf_last,
-        tg_status=tg_status,
-        reg_dd15_val=float(reg_dd15.loc[last_dt]),
-        reg_dd75_val=float(reg_dd75.loc[last_dt]),
-        reg_dd50_val=float(reg_dd50.loc[last_dt]),
-        ew_index_val=ew_cur,
-        corp_actions=nse_telemetry.get("corp_actions_checked") or [],
-        listing_days=listing_days_s,
-    )
+    # Retrospective multi-day catch-up into forward_tape.json & step autonomous Paper Trading Bot ledgers chronologically
     tape_path = REPO_ROOT / "data" / "forward_tape.json"
     ledger_path = REPO_ROOT / "data" / "paper_ledger.json"
-    tape_obj = update_forward_tape(tape_path, tape_entry)
+    existing_tape = json.loads(tape_path.read_text()) if tape_path.exists() else None
+    new_entries = build_retrospective_tape_entries(
+        adj_df=adj_df,
+        raw_df=raw_df,
+        bench_df=bench_df,
+        scores=scores,
+        feat=feat,
+        mf_diag=mf_diag,
+        reg_dd15=reg_dd15,
+        reg_dd75=reg_dd75,
+        reg_dd50=reg_dd50,
+        corp_actions=nse_telemetry.get("corp_actions_checked") or [],
+        etf_symbols=TRACKED_ETFS,
+        tape_obj=existing_tape,
+    )
+    if new_entries:
+        print(f"Backfilling {len(new_entries)} trading day(s) into {tape_path.name}: {[e['date'] for e in new_entries]}")
+        tape_obj = update_forward_tape_batch(tape_path, new_entries)
+    elif existing_tape is not None:
+        tape_obj = existing_tape
+    else:
+        raise RuntimeError("Failed to build initial forward_tape entry")
+
     ledger_obj = update_paper_ledger(ledger_path, tape_obj)
     print(
         f"Paper Bot updated (inception={ledger_obj['inception_date']}, as_of={ledger_obj['last_date']}, "

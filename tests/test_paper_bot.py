@@ -315,6 +315,102 @@ class PaperBotTests(unittest.TestCase):
             self.assertIn("GPTBot", out["robots"].read_text(encoding="utf-8"))
             self.assertIn("llms-full.txt", out["sitemap"].read_text(encoding="utf-8"))
 
+    def test_retrospective_multi_day_backfill_and_chronological_replay(self):
+        import pandas as pd
+        from unittest.mock import patch
+        from scripts.update_live import _sync_live_nse_quotes, build_retrospective_tape_entries
+        from src.paper_bot import update_forward_tape_batch
+
+        syms = [f"STK{i:02d}" for i in range(1, 36)]
+        # Build 40 business days ending 2026-11-27, 2026-11-30, 2026-12-01 (>=30 bars required by Gold EMA150)
+        idx = pd.Index([d.strftime("%Y-%m-%d") for d in pd.bdate_range(end="2026-12-01", periods=40)], dtype=object)
+        adj_data = {s: [150.0 + k + i * 0.5 for i in range(len(idx))] for k, s in enumerate(syms)}
+        adj_df = pd.DataFrame(adj_data, index=idx)
+        raw_df = adj_df.copy()
+        vol_df = pd.DataFrame({s: [100_000.0] * len(idx) for s in syms}, index=idx)
+        bench_df = pd.DataFrame(
+            {
+                "GOLDBEES": [105.0 - i * 0.2 for i in range(len(idx))],
+                "LIQUIDCASE": [117.0 + i * 0.01 for i in range(len(idx))],
+                "NIFTY_MIDCAP_150": [22000.0 + i * 20.0 for i in range(len(idx))],
+                "INDIA_VIX": [16.5] * len(idx),
+            },
+            index=idx,
+        )
+        scores = {
+            k: pd.DataFrame({s: [1.5 - j * 0.02 for _ in range(len(idx))] for j, s in enumerate(syms)}, index=idx)
+            for k in ("raw_9m", "raw_12m", "risk_9m", "sortino_9m")
+        }
+        feat = pd.DataFrame({"ew_index": [1000.0 + i * 3.0 for i in range(len(idx))], "ew_dd252": [-0.02] * len(idx)}, index=idx)
+        mf_diag = pd.DataFrame(
+            {"target_eq_eod": [1.0] * len(idx), "composite_smooth": [0.15] * len(idx)},
+            index=idx,
+        )
+        ones = pd.Series(1.0, index=idx)
+
+        # Suppose forward_tape stopped 2 trading days behind (ending 2026-11-27), missing 2026-11-30 and 2026-12-01
+        cutoff = idx[-3]
+        first_entries = build_retrospective_tape_entries(
+            adj_df=adj_df.loc[:cutoff],
+            raw_df=raw_df.loc[:cutoff],
+            bench_df=bench_df.loc[:cutoff],
+            scores={k: df.loc[:cutoff] for k, df in scores.items()},
+            feat=feat.loc[:cutoff],
+            mf_diag=mf_diag.loc[:cutoff],
+            reg_dd15=ones.loc[:cutoff],
+            reg_dd75=ones.loc[:cutoff],
+            reg_dd50=ones.loc[:cutoff],
+            corp_actions=[],
+            etf_symbols=["GOLDBEES", "LIQUIDCASE"],
+            tape_obj=None,
+        )
+        self.assertEqual(len(first_entries), 1)
+        self.assertEqual(first_entries[0]["date"], str(cutoff))
+
+        with tempfile.TemporaryDirectory() as tmpd:
+            tp = Path(tmpd) / "tape.json"
+            lp = Path(tmpd) / "ledger.json"
+            tape0 = update_forward_tape_batch(tp, first_entries)
+            ledger0 = update_paper_ledger(lp, tape0)
+            self.assertEqual(ledger0["last_date"], str(cutoff))
+
+            # Now run retrospective backfill with full adj_df containing both missed days
+            backfill = build_retrospective_tape_entries(
+                adj_df=adj_df,
+                raw_df=raw_df,
+                bench_df=bench_df,
+                scores=scores,
+                feat=feat,
+                mf_diag=mf_diag,
+                reg_dd15=ones,
+                reg_dd75=ones,
+                reg_dd50=ones,
+                corp_actions=[],
+                etf_symbols=["GOLDBEES", "LIQUIDCASE"],
+                tape_obj=tape0,
+            )
+            self.assertEqual([e["date"] for e in backfill], [str(idx[-2]), str(idx[-1])])
+            tape1 = update_forward_tape_batch(tp, backfill)
+            ledger1 = update_paper_ledger(lp, tape1)
+            self.assertEqual(ledger1["last_date"], str(idx[-1]))
+            self.assertEqual(ledger1["accounts"]["R3_1L_SlotCap"]["summary"]["trading_days"], 3)
+            self.assertEqual(ledger1["accounts"]["R3_10L_Standard"]["summary"]["trading_days"], 3)
+
+            # Verify settled NSE MCP quote overwrites same-day preliminary Yahoo close cleanly
+            with patch("scripts.update_live.NseMcpClient") as mock_cls:
+                inst = mock_cls.return_value
+                inst.get_market_mood.return_value = {"date": str(idx[-1]), "india_vix": {"level": 14.25}}
+                inst.get_index_history.return_value = {"data": [{"date": str(idx[-1]), "close": 23456.78}]}
+                inst.get_bulk_quote.return_value = {
+                    "STK01": {"symbol": "STK01", "date": str(idx[-1]), "close": 999.5, "volume": 555_000},
+                    "GOLDBEES": {"symbol": "GOLDBEES", "date": str(idx[-1]), "close": 108.4, "volume": 900_000},
+                }
+                _sync_live_nse_quotes(adj_df, raw_df, vol_df, bench_df, syms)
+            self.assertAlmostEqual(float(raw_df.loc[idx[-1], "STK01"]), 999.5, places=2)
+            self.assertAlmostEqual(float(bench_df.loc[idx[-1], "GOLDBEES"]), 108.4, places=2)
+            self.assertAlmostEqual(float(bench_df.loc[idx[-1], "INDIA_VIX"]), 14.25, places=2)
+            self.assertAlmostEqual(float(bench_df.loc[idx[-1], "NIFTY_MIDCAP_150"]), 23456.78, places=2)
+
 
 if __name__ == "__main__":
     unittest.main()

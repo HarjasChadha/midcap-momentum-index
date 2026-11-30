@@ -1321,30 +1321,39 @@ def build_forward_tape_entry(
     )
 
 
-def update_forward_tape(tape_path: Path, entry: dict[str, Any]) -> dict[str, Any]:
-    """Append `entry` to forward_tape.json idempotently (no rewrite if date already present)."""
-    target_dt = str(entry["date"])
+def update_forward_tape_batch(tape_path: Path, entries: list[dict[str, Any]]) -> dict[str, Any]:
+    """Append chronological entries to forward_tape.json idempotently (no rewrite if nothing new)."""
     if tape_path.exists():
         tape = json.loads(tape_path.read_text())
-        days = tape.get("days") or []
-        if any(str(d.get("date")) == target_dt for d in days):
+        days = list(tape.get("days") or [])
+        seen = {str(d.get("date")) for d in days}
+        added = [e for e in entries if str(e.get("date")) not in seen]
+        if not added:
             return tape
-        days.append(entry)
+        days.extend(added)
         days.sort(key=lambda d: str(d.get("date")))
         tape["days"] = days
         tape["last_date"] = str(days[-1]["date"])
     else:
+        if not entries:
+            raise ValueError("Cannot create forward_tape.json from empty entries")
+        sorted_entries = sorted(entries, key=lambda d: str(d.get("date")))
         tape = {
             "schema_version": 1,
-            "inception_date": target_dt,
-            "last_date": target_dt,
+            "inception_date": str(sorted_entries[0]["date"]),
+            "last_date": str(sorted_entries[-1]["date"]),
             "etf_symbols": list(ETF_SYMBOLS),
-            "days": [entry],
+            "days": sorted_entries,
         }
     safe = sanitize_json(tape, decimals=4)
     tape_path.parent.mkdir(parents=True, exist_ok=True)
     tape_path.write_text(json.dumps(safe, separators=(",", ":"), allow_nan=False))
     return safe
+
+
+def update_forward_tape(tape_path: Path, entry: dict[str, Any]) -> dict[str, Any]:
+    """Append single `entry` to forward_tape.json idempotently (no rewrite if date already present)."""
+    return update_forward_tape_batch(tape_path, [entry])
 
 
 def _summarize_account(acc: dict[str, Any], ew_series_val: float | None = None, unhedged_val: float | None = None) -> dict[str, Any]:
