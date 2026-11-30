@@ -12,7 +12,7 @@
 - **MF4 Composite:** raw `0.07` / smoothed `-0.01` (Cautious `< -0.10`, Defensive `< -0.25`, Re-enter `> +0.18`)
 - **TrendGold150 Gate:** active `LIQUIDCASE` (`GOLDBEES` ₹102.42 vs EMA150 ₹118.20, -13.35%)
 - **Market Internals:** India VIX `16.16` · Breadth > 50-DMA `59.40%` · EW 1Y Drawdown `-3.01%`
-- **Paper Bot NAV (`R3_1L_SlotCap`):** ₹101,460.13 (1.46% | alpha `1.59%` | 31 positions)
+- **Paper Bot NAV (`R3_1L_SlotCap`):** ₹101,460.13 (1.46% | alpha `0.06%` | 31 positions)
 - **Paper Bot NAV (`R3_10L_Standard`):** ₹1,019,189.54 (1.92% | 31 positions)
 
 ## Direct Static Links (Zero JavaScript Required)
