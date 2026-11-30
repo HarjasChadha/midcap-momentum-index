@@ -234,11 +234,13 @@ def verify_target(url: str, shot_dir: Path | None = None, is_local: bool = True)
             """() => {
                 const asOf = new Date(STATE.as_of_date + 'T00:00:00Z');
                 const d345 = new Date(asOf.getTime() - 345 * 86400000).toISOString().slice(0, 10);
-                const sorted = [...STATE.universe_scores].sort((a, b) => (b.rk9 || -99) - (a.rk9 || -99));
-                const weakSym = sorted[Math.min(45, sorted.length - 1)].sym;
-                const weakPx = sorted[Math.min(45, sorted.length - 1)].px;
-                const topSym = sorted[0].sym;
-                const topPx = sorted[0].px;
+                const sorted = [...STATE.universe_scores].filter(u => u.px > 0).sort((a, b) => ((b.so9 ?? -99) - (a.so9 ?? -99)));
+                const weakNode = sorted[Math.min(110, sorted.length - 1)];
+                const weakSym = weakNode.sym;
+                const weakPx = weakNode.px;
+                const topNode = sorted.find(u => u.ma50) || sorted[0];
+                const topSym = topNode.sym;
+                const topPx = topNode.px;
                 return { d345, weakSym, weakBuy: Math.max(10, Math.round(weakPx * 0.7)), topSym, topBuy: Math.max(10, Math.round(topPx * 0.85)) };
             }"""
         )

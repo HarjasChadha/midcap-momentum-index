@@ -411,6 +411,43 @@ class PaperBotTests(unittest.TestCase):
             self.assertAlmostEqual(float(bench_df.loc[idx[-1], "INDIA_VIX"]), 14.25, places=2)
             self.assertAlmostEqual(float(bench_df.loc[idx[-1], "NIFTY_MIDCAP_150"]), 23456.78, places=2)
 
+    def test_ew_benchmark_immune_to_rolling_10y_anchor_shift(self):
+        # Day 0: stocks @ 100.0, old rolling ew_index_val = 847.08
+        # Day 1: all stocks rally +2.0%, while ew_index_val drops -5% due to a rolling 10y start-date shift!
+        syms = [f"STK{i:02d}" for i in range(1, 36)]
+        ranks0 = {s: {"rk9": 3.0 - i * 0.05, "so9": 3.0 - i * 0.05, "r9": 25.0, "r12": 30.0, "a50": 1} for i, s in enumerate(syms)}
+        day0 = {
+            "date": "2026-11-27",
+            "prices": {**{s: 100.0 for s in syms}, "GOLDBEES": 100.0, "LIQUIDCASE": 117.0},
+            "corp_actions": [],
+            "regime": {"mf4_score": 0.1, "posture": "RISK_ON", "target_eq_mf4": 1.0, "target_eq_dd15": 1.0, "target_eq_dd75": 1.0, "target_eq_dd50": 1.0, "active_def_etf": "LIQUIDCASE", "ew_index_val": 847.08},
+            "rankings": ranks0,
+        }
+        day1 = {
+            "date": "2026-11-30",
+            "prices": {**{s: 102.0 for s in syms}, "GOLDBEES": 99.0, "LIQUIDCASE": 117.0},
+            "corp_actions": [],
+            "regime": {"mf4_score": 0.1, "posture": "RISK_ON", "target_eq_mf4": 1.0, "target_eq_dd15": 1.0, "target_eq_dd75": 1.0, "target_eq_dd50": 1.0, "active_def_etf": "LIQUIDCASE", "ew_index_val": 804.73},
+            "rankings": ranks0,
+        }
+        st = run_synthetic_steps([day0, day1], initial_capital=100_000.0, preset="R3", slot_cap=True, liquid_sweep=True)
+        # EW benchmark MUST track the +2.0% stock gain (+2,000), ignoring the -5% ew_index_val rolling-10y jump
+        self.assertAlmostEqual(st["daily_history"][-1]["benchmark_ew_nav"], 102_000.0, places=2)
+        # Also verify update_paper_ledger self-heals a previously stored buggy benchmark_ew_nav row
+        with tempfile.TemporaryDirectory() as tmpd:
+            tp = Path(tmpd) / "tape.json"
+            lp = Path(tmpd) / "ledger.json"
+            tape = update_forward_tape(tp, day0)
+            tape = update_forward_tape(tp, day1)
+            ledger = update_paper_ledger(lp, tape)
+            self.assertAlmostEqual(ledger["accounts"]["R3_1L_SlotCap"]["summary"]["benchmark_ew_nav"], 102_000.0, places=2)
+            # Inject old buggy EW value into saved ledger & ensure reload heals it without changing trades
+            corrupted = json.loads(lp.read_text())
+            corrupted["accounts"]["R3_1L_SlotCap"]["daily_history"][-1]["benchmark_ew_nav"] = 95_000.0
+            lp.write_text(json.dumps(corrupted))
+            healed = update_paper_ledger(lp, tape)
+            self.assertAlmostEqual(healed["accounts"]["R3_1L_SlotCap"]["summary"]["benchmark_ew_nav"], 102_000.0, places=2)
+
 
 if __name__ == "__main__":
     unittest.main()

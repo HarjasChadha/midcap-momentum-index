@@ -1831,6 +1831,37 @@ const MMI_REPLAY = (() => {
     };
   }
 
+  function computeEwDailyReturn(tapeEntry, prevTapeEntry) {
+    if (!prevTapeEntry) return 0.0;
+    const explicit = finiteOrNull((tapeEntry.regime || {}).ew_ret_1d);
+    if (explicit !== null) return explicit;
+    const pPrev = prevTapeEntry.prices || {};
+    const pCur = tapeEntry.prices || {};
+    const caMap = {};
+    for (const ev of (tapeEntry.corp_actions || [])) {
+      const sym = String(ev.symbol || '').toUpperCase();
+      const fac = finiteOrNull(ev.factor);
+      if (sym && fac !== null && fac > 0) caMap[sym] = (caMap[sym] || 1.0) * fac;
+    }
+    let sumRet = 0.0;
+    let cnt = 0;
+    for (const [sym, curVal] of Object.entries(pCur)) {
+      if (ETF_SET.has(sym)) continue;
+      const prevV = finiteOrNull(pPrev[sym]);
+      const curV = finiteOrNull(curVal);
+      if (prevV !== null && prevV > 0 && curV !== null && curV > 0) {
+        const fac = caMap[sym.toUpperCase()] || 1.0;
+        sumRet += curV / (prevV * fac) - 1.0;
+        cnt += 1;
+      }
+    }
+    if (cnt > 0) return sumRet / cnt;
+    const ewCur = finiteOrNull((tapeEntry.regime || {}).ew_index_val);
+    const ewPrev = finiteOrNull((prevTapeEntry.regime || {}).ew_index_val);
+    if (ewCur && ewPrev && ewPrev > 0) return ewCur / ewPrev - 1.0;
+    return 0.0;
+  }
+
   function stepPortfolio(state, tapeEntry, prevTapeEntry = null, unhedgedNavToday = null, benchEwNavToday = null) {
     const execDate = String(tapeEntry.date);
     if (state.status === 'ENDED') return state;
@@ -2078,9 +2109,12 @@ const MMI_REPLAY = (() => {
     const navPreDefTax = state.tax_defensive !== false ? (navEnd + realizedDefTaxCum) : navEnd;
 
     if (benchEwNavToday == null) {
-      const ewCur = finiteOrNull(regimeToday.ew_index_val) || state.ew_inception_val || 100.0;
-      const ewBase = Number(state.ew_inception_val || ewCur || 100.0);
-      benchEwNavToday = ewBase > 0 ? state.initial_capital * (ewCur / ewBase) : state.initial_capital;
+      if (state.daily_history.length && prevTapeEntry) {
+        const prevEw = Number(state.daily_history[state.daily_history.length - 1].benchmark_ew_nav || state.initial_capital);
+        benchEwNavToday = prevEw * (1.0 + computeEwDailyReturn(tapeEntry, prevTapeEntry));
+      } else {
+        benchEwNavToday = Number(state.initial_capital);
+      }
     }
 
     state.holdings = buildHoldingsRows(state, prices, execDate);

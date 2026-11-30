@@ -586,7 +586,7 @@
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
             <div>
               <h1 class="panel-title">Autonomous Paper Trading Bot &amp; Live Forward Audit</h1>
-              <p class="panel-desc" style="margin-top: 2px;">Live weekday paper execution (T+1 close, 0.15% friction, Indian FIFO taxes) plus private forward-replayed portfolio views stored in your browser.</p>
+              <p class="panel-desc" style="margin-top: 2px;">Reads settled NSE EOD closes (~3:30 PM IST, synced after 6:07 PM IST) and executes every signal on the <strong>next trading day (T+1) closing session</strong> (3:25&ndash;3:30 PM or 3:40&ndash;4:00 PM NSE post-close; Day 0 marks initial deployment). Sells fund same-day buys assuming SEBI Early Pay-In (DDPI/e-DIS).</p>
             </div>
             <div class="segmented" role="group" aria-label="Paper Bot Sections">
               <button class="seg-btn active" id="pbTabBtnOfficial" data-pb-tab="official">Official Autonomous Bot</button>

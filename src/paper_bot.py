@@ -788,6 +788,39 @@ def initialize_account_state(
     }
 
 
+def _compute_ew_daily_return(tape_entry: dict[str, Any], prev_tape_entry: dict[str, Any] | None) -> float:
+    """Compute true 1-day equal-weight return across equities from consecutive tape days (split/bonus adjusted)."""
+    if not prev_tape_entry:
+        return 0.0
+    explicit = _finite((tape_entry.get("regime") or {}).get("ew_ret_1d"))
+    if explicit is not None:
+        return float(explicit)
+    p_prev = prev_tape_entry.get("prices") or {}
+    p_cur = tape_entry.get("prices") or {}
+    ca_map: dict[str, float] = {}
+    for ev in tape_entry.get("corp_actions") or []:
+        sym = str(ev.get("symbol") or "").upper()
+        fac = _finite(ev.get("factor"))
+        if sym and fac is not None and fac > 0:
+            ca_map[sym] = ca_map.get(sym, 1.0) * float(fac)
+    rets: list[float] = []
+    for sym, cur_v in p_cur.items():
+        if sym in ETF_SET:
+            continue
+        prev_v = _finite(p_prev.get(sym))
+        c_v = _finite(cur_v)
+        if prev_v is not None and prev_v > 0 and c_v is not None and c_v > 0:
+            fac = ca_map.get(str(sym).upper(), 1.0)
+            rets.append(c_v / (prev_v * fac) - 1.0)
+    if rets:
+        return sum(rets) / len(rets)
+    ew_cur = _finite((tape_entry.get("regime") or {}).get("ew_index_val"))
+    ew_prev = _finite((prev_tape_entry.get("regime") or {}).get("ew_index_val"))
+    if ew_cur and ew_prev and ew_prev > 0:
+        return ew_cur / ew_prev - 1.0
+    return 0.0
+
+
 def step_portfolio(
     state: dict[str, Any],
     tape_entry: dict[str, Any],
@@ -1149,9 +1182,11 @@ def step_portfolio(
         nav_pre_def_tax = nav_end
 
     if bench_ew_nav_today is None:
-        ew_cur = _finite(regime_today.get("ew_index_val")) or state["ew_inception_val"] or 100.0
-        ew_base = float(state.get("ew_inception_val") or ew_cur or 100.0)
-        bench_ew_nav_today = state["initial_capital"] * (ew_cur / ew_base) if ew_base > 0 else state["initial_capital"]
+        if state["daily_history"] and prev_tape_entry is not None:
+            prev_ew = float(state["daily_history"][-1].get("benchmark_ew_nav") or state["initial_capital"])
+            bench_ew_nav_today = prev_ew * (1.0 + _compute_ew_daily_return(tape_entry, prev_tape_entry))
+        else:
+            bench_ew_nav_today = float(state["initial_capital"])
 
     state["holdings"] = _build_holdings_rows(state, prices, exec_date)
     state["last_synced_date"] = exec_date
@@ -1413,6 +1448,34 @@ def _summarize_account(acc: dict[str, Any], ew_series_val: float | None = None, 
     }
 
 
+def _reconcile_ew_benchmark(acc: dict[str, Any], days: list[dict[str, Any]]) -> bool:
+    """Repair historical benchmark_ew_nav rows in place using exact day-over-day tape returns (no rolling-10y anchor drift)."""
+    hist = acc.get("daily_history") or []
+    if not hist or not days:
+        return False
+    day_idx_by_dt = {str(d.get("date")): i for i, d in enumerate(days)}
+    cap = float(acc.get("initial_capital") or 100_000.0)
+    changed = False
+    running_ew = cap
+    for h_i, row in enumerate(hist):
+        dt = str(row.get("date"))
+        if h_i == 0:
+            expected = cap
+        else:
+            d_i = day_idx_by_dt.get(dt)
+            if d_i is not None and d_i > 0:
+                ret1d = _compute_ew_daily_return(days[d_i], days[d_i - 1])
+                expected = running_ew * (1.0 + ret1d)
+            else:
+                expected = float(row.get("benchmark_ew_nav") or running_ew)
+        running_ew = expected
+        cur_val = float(row.get("benchmark_ew_nav") or 0.0)
+        if abs(cur_val - expected) > 0.05:
+            row["benchmark_ew_nav"] = round(expected, 4)
+            changed = True
+    return changed
+
+
 def update_paper_ledger(ledger_path: Path, tape: dict[str, Any]) -> dict[str, Any]:
     """Update official autonomous paper-trading ledger (idempotent per date)."""
     days: list[dict[str, Any]] = tape.get("days") or []
@@ -1420,13 +1483,17 @@ def update_paper_ledger(ledger_path: Path, tape: dict[str, Any]) -> dict[str, An
         raise ValueError("forward_tape has zero trading days")
 
     latest_date = str(days[-1]["date"])
+    ew_fixed = False
     if ledger_path.exists():
         ledger = json.loads(ledger_path.read_text())
-        if ledger.get("last_date") == latest_date:
-            # Strictly idempotent: return exact existing ledger without rewriting file
-            return ledger
         accounts = ledger["accounts"]
         baselines = ledger["baselines"]
+        for acc in list(accounts.values()) + list(baselines.values()):
+            if _reconcile_ew_benchmark(acc, days):
+                ew_fixed = True
+        if ledger.get("last_date") == latest_date and not ew_fixed:
+            # Strictly idempotent: return exact existing ledger without rewriting file
+            return ledger
     else:
         inception = str(days[0]["date"])
         accounts = {
@@ -1477,14 +1544,11 @@ def update_paper_ledger(ledger_path: Path, tape: dict[str, Any]) -> dict[str, An
         unh_day_row = next((h for h in unh_acc["daily_history"] if h["date"] == dt), None)
         unh_nav_10l = float(unh_day_row["nav"]) if unh_day_row else 1_000_000.0
 
-        ew_val = _finite((day.get("regime") or {}).get("ew_index_val")) or 100.0
         for acc_id, acc in accounts.items():
             if not acc.get("last_synced_date") or dt > acc["last_synced_date"]:
                 cap = float(acc["initial_capital"])
-                ew_base = float(acc.get("ew_inception_val") or ew_val or 100.0)
-                bench_ew_nav = cap * (ew_val / ew_base) if ew_base > 0 else cap
                 unh_scaled = cap * (unh_nav_10l / 1_000_000.0)
-                step_portfolio(acc, day, prev_day, unhedged_nav_today=unh_scaled, bench_ew_nav_today=bench_ew_nav)
+                step_portfolio(acc, day, prev_day, unhedged_nav_today=unh_scaled)
 
     for acc in accounts.values():
         acc["summary"] = _summarize_account(acc)
