@@ -1,19 +1,19 @@
 # DIY Nifty Midcap 150 Momentum Index (V3 / R3)
 
-> Plain-text & static AI-readable mirror (as of 2026-12-01) of the live quantitative dashboard at https://harjaschadha.github.io/midcap-momentum-index/. Personal Quantitative Research & Paper-Trading Sandbox — Not Investment Advice / Not SEBI Registered.
+> Plain-text & static AI-readable mirror (as of 2026-12-02) of the live quantitative dashboard at https://harjaschadha.github.io/midcap-momentum-index/. Personal Quantitative Research & Paper-Trading Sandbox — Not Investment Advice / Not SEBI Registered.
 
 ## Why Read Here
 - The interactive dashboard at https://harjaschadha.github.io/midcap-momentum-index/ renders purely via client-side JavaScript (`assets/app.js` fetching `data/live_state.json`).
 - Web AI fetchers without JavaScript execution should read `llms-full.txt` or `/ai/` below, which contain 100% of the live numbers, orders, Top-60 rankings, Paper Bot ledgers, and verified backtest tables directly in plain text / semantic HTML.
 
 ## Live Snapshot
-- **As of Date:** 2026-12-01 (150 NSE Nifty Midcap 150 equities + 9 ETFs/benchmarks)
+- **As of Date:** 2026-12-02 (150 NSE Nifty Midcap 150 equities + 9 ETFs/benchmarks)
 - **Model Posture (T+1 Close):** `RISK_ON` -> 100.0% Equity / 0.0% GOLDBEES / 0.0% LIQUIDCASE
-- **MF4 Composite:** raw `0.078` / smoothed `0.01` (Cautious `< -0.10`, Defensive `< -0.25`, Re-enter `> +0.18`)
-- **TrendGold150 Gate:** active `LIQUIDCASE` (`GOLDBEES` ₹102.61 vs EMA150 ₹117.99, -13.04%)
-- **Market Internals:** India VIX `16.16` · Breadth > 50-DMA `60.67%` · EW 1Y Drawdown `-3.09%`
-- **Paper Bot NAV (`R3_1L_SlotCap`):** ₹101,010.90 (1.01% | alpha `-0.30%` | 31 positions)
-- **Paper Bot NAV (`R3_10L_Standard`):** ₹1,014,713.62 (1.47% | 31 positions)
+- **MF4 Composite:** raw `0.024` / smoothed `0.013` (Cautious `< -0.10`, Defensive `< -0.25`, Re-enter `> +0.18`)
+- **TrendGold150 Gate:** active `LIQUIDCASE` (`GOLDBEES` ₹102.22 vs EMA150 ₹117.78, -13.21%)
+- **Market Internals:** India VIX `15.77` · Breadth > 50-DMA `60.77%` · EW 1Y Drawdown `-4.11%`
+- **Paper Bot NAV (`R3_1L_SlotCap`):** ₹100,613.33 (0.61% | alpha `0.36%` | 31 positions)
+- **Paper Bot NAV (`R3_10L_Standard`):** ₹1,012,248.94 (1.22% | 31 positions)
 
 ## Direct Static Links (Zero JavaScript Required)
 - [Complete Live & Backtest Data Dump (Markdown)](https://harjaschadha.github.io/midcap-momentum-index/llms-full.txt): Single-file complete state (`R3/S3/R2/R7/F2/F4` orders, Top-60 stocks, Paper Bot positions & ledger, 16Y PIT + 2018-26 verified tables)
