@@ -9,9 +9,9 @@
 ## Live Snapshot
 - **As of Date:** 2026-12-02 (150 NSE Nifty Midcap 150 equities + 9 ETFs/benchmarks)
 - **Model Posture (T+1 Close):** `RISK_ON` -> 100.0% Equity / 0.0% GOLDBEES / 0.0% LIQUIDCASE
-- **MF4 Composite:** raw `0.024` / smoothed `0.013` (Cautious `< -0.10`, Defensive `< -0.25`, Re-enter `> +0.18`)
+- **MF4 Composite:** raw `0.025` / smoothed `0.013` (Cautious `< -0.10`, Defensive `< -0.25`, Re-enter `> +0.18`)
 - **TrendGold150 Gate:** active `LIQUIDCASE` (`GOLDBEES` ₹102.22 vs EMA150 ₹117.78, -13.21%)
-- **Market Internals:** India VIX `15.77` · Breadth > 50-DMA `60.77%` · EW 1Y Drawdown `-4.11%`
+- **Market Internals:** India VIX `16.1` · Breadth > 50-DMA `60.80%` · EW 1Y Drawdown `-4.11%`
 - **Paper Bot NAV (`R3_1L_SlotCap`):** ₹100,613.33 (0.61% | alpha `0.36%` | 31 positions)
 - **Paper Bot NAV (`R3_10L_Standard`):** ₹1,012,248.94 (1.22% | 31 positions)
 

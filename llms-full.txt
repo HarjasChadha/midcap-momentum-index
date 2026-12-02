@@ -1,6 +1,6 @@
 # DIY Nifty Midcap 150 Momentum Index — Complete AI Data & Audit Snapshot (2026-12-02)
 
-Generated: `2026-12-02T11:13:17Z` | Dashboard: https://harjaschadha.github.io/midcap-momentum-index/ | Repo: https://github.com/HarjasChadha/midcap-momentum-index
+Generated: `2026-12-02T12:25:48Z` | Dashboard: https://harjaschadha.github.io/midcap-momentum-index/ | Repo: https://github.com/HarjasChadha/midcap-momentum-index
 Disclosure: Personal Quantitative Research & Paper-Trading Sandbox — Not Investment Advice / Not SEBI Registered.
 
 ---
@@ -11,12 +11,12 @@ Disclosure: Personal Quantitative Research & Paper-Trading Sandbox — Not Inves
 | Data As Of | 2026-12-02 | NSE Source: nse_mcp / Bulk quotes: 159 |
 | Model Posture (T+1) | RISK_ON | Eq 100.0% / Gold 0.0% / Liquid 0.0% |
 | MF4 Block 1 (Trend 44%) | -0.452 | EW vs EMA200, EMA126 & Rel Strength vs NIFTYBEES |
-| MF4 Block 2 (Vol/VIX 10%) | 0.102 | 21d downside semivol + India VIX (15.77) |
-| MF4 Block 3 (Breadth 34%) | 0.468 | 60.77% stocks > 50-DMA + Zweig 21d thrust |
+| MF4 Block 2 (Vol/VIX 10%) | 0.102 | 21d downside semivol + India VIX (16.1) |
+| MF4 Block 3 (Breadth 34%) | 0.471 | 60.80% stocks > 50-DMA + Zweig 21d thrust |
 | MF4 Block 4 (DM/Gold 12%) | 0.447 | Daniel-Moskowitz crash flag + Gold 126d risk trend |
-| MF4 Composite (Raw / Smooth) | 0.024 / 0.013 | 8d down / 22d up EWMA; Cautious < -0.10, Defensive < -0.25, Re-enter > +0.18 |
+| MF4 Composite (Raw / Smooth) | 0.025 / 0.013 | 8d down / 22d up EWMA; Cautious < -0.10, Defensive < -0.25, Re-enter > +0.18 |
 | TrendGold150 Gate | LIQUIDCASE | GOLDBEES ₹102.22 vs EMA150 ₹117.78 (-13.21%; +/-2% band) |
-| EW Index & 1Y Drawdown | 853.22 (-4.11% DD) | Midcap 150 Index: 22715.5508 (-3.50% DD) |
+| EW Index & 1Y Drawdown | 853.30 (-4.11% DD) | Midcap 150 Index: 22715.55 (-3.50% DD) |
 | LIQUIDCASE Live Price | ₹117.21 | Overnight liquid ETF sweep destination |
 
 ### Recent Historical MF4 Regime Shifts
@@ -137,13 +137,13 @@ Disclosure: Personal Quantitative Research & Paper-Trading Sandbox — Not Inves
 | 51 | 52 | PRESTIGE | ₹1,790.00 | 2471d | 0.06 | 0.09 | 2.29% | -16.23% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
 | 52 | 51 | BHARTIHEXA | ₹1,518.80 | 653d | 0.06 | 0.10 | 1.82% | -7.17% | Trim (<50DMA) | 0.00% | Skip (>Slot) |
 | 53 | 53 | JSWENERGY | ₹497.50 | 2471d | 0.06 | 0.09 | 1.97% | -5.86% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
-| 54 | 54 | CRISIL | ₹3,899.90 | 2471d | 0.04 | 0.06 | 1.03% | -7.12% | Trim (<50DMA) | 0.00% | Skip (>Slot) |
-| 55 | 55 | SCHAEFFLER | ₹3,780.90 | 2471d | 0.03 | 0.05 | 1.06% | -7.77% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
-| 56 | 56 | UNITDSPR | ₹1,449.50 | 2471d | 0.03 | 0.05 | 0.87% | -0.09% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
-| 57 | 57 | EXIDEIND | ₹381.75 | 2471d | 0.03 | 0.04 | 0.85% | -14.04% | Trim (<50DMA) | 0.00% | Skip (>Slot) |
-| 58 | 58 | PIRAMALFIN | ₹1,847.80 | 264d (NEW) | 0.01 | 0.01 | 0.29% | — | Trim (<50DMA) | 0.00% | Skip (>Slot) |
-| 59 | 59 | ICICIAMC | ₹2,923.80 | 234d (NEW) | -0.04 | -0.06 | -1.29% | — | Trim (<50DMA) | 0.00% | Skip (>Slot) |
-| 60 | 60 | INDIANB | ₹921.00 | 2471d | -0.04 | -0.06 | -1.43% | 6.99% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
+| 54 | 54 | EMBASSY | ₹422.65 | 1895d | 0.06 | 0.08 | 0.92% | 3.75% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
+| 55 | 55 | CRISIL | ₹3,899.90 | 2471d | 0.04 | 0.06 | 1.03% | -7.12% | Trim (<50DMA) | 0.00% | Skip (>Slot) |
+| 56 | 56 | SCHAEFFLER | ₹3,780.90 | 2471d | 0.03 | 0.05 | 1.06% | -7.77% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
+| 57 | 57 | UNITDSPR | ₹1,449.50 | 2471d | 0.03 | 0.05 | 0.87% | -0.09% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
+| 58 | 58 | EXIDEIND | ₹381.75 | 2471d | 0.03 | 0.04 | 0.85% | -14.04% | Trim (<50DMA) | 0.00% | Skip (>Slot) |
+| 59 | 59 | PIRAMALFIN | ₹1,847.80 | 264d (NEW) | 0.01 | 0.01 | 0.29% | — | Trim (<50DMA) | 0.00% | Skip (>Slot) |
+| 60 | 60 | ICICIAMC | ₹2,923.80 | 234d (NEW) | -0.04 | -0.06 | -1.29% | — | Trim (<50DMA) | 0.00% | Skip (>Slot) |
 
 ## 4. Autonomous Paper Trading Bot (`inception=2026-11-27`, `as_of=2026-12-02`)
 | Account | Label | Start Cap | NAV (Net Tax) | NAV (Pre Def-Tax) | Return% | Alpha vs EW | Allocation | Fees | Held | Next Rebal |
@@ -273,9 +273,9 @@ Disclosure: Personal Quantitative Research & Paper-Trading Sandbox — Not Inves
 | R2 Simple DD15 (Frac) | ₹766,030 | 25.68% | -26.39% | 0.97 | 1.07 | 90.3% | 194.7% | ₹58,103 |
 | R2 Simple DD15 (₹1L SlotCap) | ₹734,117 | 25.08% | -26.82% | 0.94 | 1.07 | 85.4% | 191.7% | ₹58,027 |
 | F2 Legacy V1 (Frac) | ₹682,156 | 24.05% | -25.26% | 0.95 | 0.98 | 86.0% | 254.7% | ₹58,858 |
-| F4 Large Cap 12M | ₹973,550 | 29.10% | -28.61% | 1.02 | 1.25 | 81.4% | 149.0% | ₹55,580 |
+| F4 Large Cap 12M | ₹973,592 | 29.11% | -28.61% | 1.02 | 1.25 | 81.4% | 149.0% | ₹55,580 |
 | Baseline Unhedged 9M | ₹887,373 | 27.77% | -37.85% | 0.73 | 1.01 | 100.0% | 114.6% | ₹37,294 |
-| Benchmark: Current Universe EW (Biased 2018-26) | ₹571,670 | 21.60% | -36.97% | 0.58 | 0.87 | — | 0.0% | ₹0 |
+| Benchmark: Current Universe EW (Biased 2018-26) | ₹571,721 | 21.60% | -36.97% | 0.58 | 0.87 | — | 0.0% | ₹0 |
 | Benchmark: Official Nifty Midcap 150 (2019-26) | ₹363,063 | 17.77% | -38.67% | 0.46 | 0.64 | — | 0.0% | ₹0 |
 | Defensive Gate ETF | ₹342,253 | 14.80% | -24.44% | 0.61 | 0.53 | — | 0.0% | ₹0 |
 | Defensive 50/50 | ₹254,845 | 11.06% | -14.86% | 0.74 | 0.58 | — | 0.0% | ₹0 |
