@@ -1,6 +1,6 @@
 # DIY Nifty Midcap 150 Momentum Index — Complete AI Data & Audit Snapshot (2026-12-04)
 
-Generated: `2026-12-04T11:35:41Z` | Dashboard: https://harjaschadha.github.io/midcap-momentum-index/ | Repo: https://github.com/HarjasChadha/midcap-momentum-index
+Generated: `2026-12-04T21:08:22Z` | Dashboard: https://harjaschadha.github.io/midcap-momentum-index/ | Repo: https://github.com/HarjasChadha/midcap-momentum-index
 Disclosure: Personal Quantitative Research & Paper-Trading Sandbox — Not Investment Advice / Not SEBI Registered.
 
 ---
@@ -11,7 +11,7 @@ Disclosure: Personal Quantitative Research & Paper-Trading Sandbox — Not Inves
 | Data As Of | 2026-12-04 | NSE Source: nse_mcp / Bulk quotes: 159 |
 | Model Posture (T+1) | RISK_ON | Eq 100.0% / Gold 0.0% / Liquid 0.0% |
 | MF4 Block 1 (Trend 44%) | -0.471 | EW vs EMA200, EMA126 & Rel Strength vs NIFTYBEES |
-| MF4 Block 2 (Vol/VIX 10%) | 0.211 | 21d downside semivol + India VIX (15.31) |
+| MF4 Block 2 (Vol/VIX 10%) | 0.211 | 21d downside semivol + India VIX (15.06) |
 | MF4 Block 3 (Breadth 34%) | 0.405 | 61.73% stocks > 50-DMA + Zweig 21d thrust |
 | MF4 Block 4 (DM/Gold 12%) | 0.443 | Daniel-Moskowitz crash flag + Gold 126d risk trend |
 | MF4 Composite (Raw / Smooth) | 0.005 / 0.013 | 8d down / 22d up EWMA; Cautious < -0.10, Defensive < -0.25, Re-enter > +0.18 |
