@@ -1,6 +1,6 @@
 # DIY Nifty Midcap 150 Momentum Index — Complete AI Data & Audit Snapshot (2026-12-04)
 
-Generated: `2026-12-04T23:32:49Z` | Dashboard: https://harjaschadha.github.io/midcap-momentum-index/ | Repo: https://github.com/HarjasChadha/midcap-momentum-index
+Generated: `2026-12-05T04:29:19Z` | Dashboard: https://harjaschadha.github.io/midcap-momentum-index/ | Repo: https://github.com/HarjasChadha/midcap-momentum-index
 Disclosure: Personal Quantitative Research & Paper-Trading Sandbox — Not Investment Advice / Not SEBI Registered.
 
 ---
@@ -267,7 +267,7 @@ Disclosure: Personal Quantitative Research & Paper-Trading Sandbox — Not Inves
 | Scenario | End Value (₹1L Start) | CAGR% | MaxDD% | Calmar | Sharpe | Avg Eq% | Turnover% | Total Tax |
 |---|---|---|---|---|---|---|---|---|
 | R3 Optimal MF (Net Sec 50AA + 35 bps Risk-Off) | ₹876,324 | 27.57% | -26.13% | 1.06 | 1.19 | 69.1% | 380.0% | ₹197,559 |
-| R3 Staggered 2-Tranche 6M (50% Every 3M) | ₹804,915 | 26.36% | -21.62% | 1.22 | 1.16 | 69.1% | 390.3% | ₹198,299 |
+| R3 Staggered 2-Tranche 6M (50% Every 3M) | ₹804,915 | 26.36% | -21.62% | 1.22 | 1.16 | 69.1% | 390.3% | ₹198,298 |
 | R3 Stress Test (30 bps / 2x Friction) | ₹772,153 | 25.79% | -29.67% | 0.87 | 1.09 | 69.1% | 380.1% | ₹179,059 |
 | R3 Comparison (Pre-Def-Tax Toggle Off) | ₹1,095,765 | 30.81% | -23.37% | 1.32 | 1.38 | 69.1% | 379.4% | ₹83,348 |
 | R3 Discrete ₹1L SlotCap (2018-26 Luck Caveat) | ₹876,008 | 27.57% | -25.61% | 1.08 | 1.21 | 65.4% | 380.9% | ₹200,614 |
