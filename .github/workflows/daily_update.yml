@@ -1,12 +1,13 @@
 name: Daily Market Update
 
 on:
-  schedule:
-    - cron: '37 12 * * 1-5'   # 6:07 PM IST (off-peak weekday EOD pass)
-    - cron: '11 14 * * 1-5'   # 7:41 PM IST (post-settlement retry if first delayed/dropped)
-    - cron: '43 16 * * 1-5'   # 10:13 PM IST (late-evening retry)
-    - cron: '19 23 * * 1-5'   # 4:49 AM IST Tue-Sat (next-morning retrospective catch-up)
   workflow_dispatch:
+    inputs:
+      force_refresh:
+        description: 'Force full live_state.json recalculation even if today is already updated'
+        required: false
+        default: 'false'
+        type: string
 
 concurrency:
   group: daily-market-update
@@ -22,23 +23,56 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check if already updated for today (IST)
+        id: preflight
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime
+          from pathlib import Path
+
+          force = os.environ.get("FORCE_REFRESH", "false").lower() == "true"
+          ist_now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
+          today_ist = ist_now.strftime("%Y-%m-%d")
+
+          live_dt = ""
+          tape_dt = ""
+          if Path("data/live_state.json").exists():
+              live_dt = json.loads(Path("data/live_state.json").read_text()).get("as_of_date", "")
+          if Path("data/forward_tape.json").exists():
+              tape_dt = json.loads(Path("data/forward_tape.json").read_text()).get("last_date", "")
+
+          already_done = (not force) and (live_dt == today_ist) and (tape_dt == today_ist)
+          print(f"today_ist={today_ist} live_as_of={live_dt} tape_last={tape_dt} force={force} -> already_done={already_done}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"should_run={'false' if already_done else 'true'}\n")
+          PY
+        env:
+          FORCE_REFRESH: ${{ github.event.inputs.force_refresh || 'false' }}
+
       - name: Set up Python 3.11
+        if: steps.preflight.outputs.should_run == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
       - name: Install dependencies
+        if: steps.preflight.outputs.should_run == 'true'
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
       - name: Run unit tests
+        if: steps.preflight.outputs.should_run == 'true'
         run: python -m unittest discover -s tests -v
 
       - name: Update live index state via NSE MCP & fallback
+        if: steps.preflight.outputs.should_run == 'true'
+        env:
+          FORCE_REFRESH: ${{ github.event.inputs.force_refresh || 'false' }}
         run: python scripts/update_live.py
 
       - name: Commit updated live state and paper bot ledgers
+        if: steps.preflight.outputs.should_run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

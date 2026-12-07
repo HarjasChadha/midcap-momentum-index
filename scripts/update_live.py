@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -722,13 +723,19 @@ def build_live_state() -> dict[str, Any]:
     safe_payload = sanitize_for_json(payload)
     out_path = REPO_ROOT / "data" / "live_state.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    force_refresh = os.environ.get("FORCE_REFRESH", "").strip().lower() in ("1", "true", "yes")
     if out_path.exists():
         try:
             prev_live = json.loads(out_path.read_text())
             prev_cmp = {k: v for k, v in prev_live.items() if k != "generated_at_utc"}
             curr_cmp = {k: v for k, v in safe_payload.items() if k != "generated_at_utc"}
-            if prev_cmp == curr_cmp and prev_live.get("generated_at_utc"):
-                safe_payload["generated_at_utc"] = prev_live["generated_at_utc"]
+            same_trading_day = (
+                not force_refresh
+                and prev_live.get("as_of_date") == last_dt
+                and prev_live.get("strategy_id") == safe_payload.get("strategy_id")
+            )
+            if (same_trading_day or prev_cmp == curr_cmp) and prev_live.get("generated_at_utc"):
+                safe_payload = prev_live
         except Exception:
             pass
     out_text = json.dumps(safe_payload, indent=2, allow_nan=False)
