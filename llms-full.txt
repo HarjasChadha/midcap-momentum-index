@@ -1,6 +1,6 @@
-# DIY Nifty Midcap 150 Momentum Index — Complete AI Data & Audit Snapshot (2026-12-16)
+# DIY Nifty Midcap 150 Momentum Index — Complete AI Data & Audit Snapshot (2026-12-17)
 
-Generated: `2026-12-16T11:51:27Z` | Dashboard: https://harjaschadha.github.io/midcap-momentum-index/ | Repo: https://github.com/HarjasChadha/midcap-momentum-index
+Generated: `2026-12-17T11:56:47Z` | Dashboard: https://harjaschadha.github.io/midcap-momentum-index/ | Repo: https://github.com/HarjasChadha/midcap-momentum-index
 Disclosure: Personal Quantitative Research & Paper-Trading Sandbox — Not Investment Advice / Not SEBI Registered.
 
 ---
@@ -8,16 +8,16 @@ Disclosure: Personal Quantitative Research & Paper-Trading Sandbox — Not Inves
 ## 1. Live Market Regime & Multi-Factor Health (MF4)
 | Metric | Current Value | Rule / Meaning |
 |---|---|---|
-| Data As Of | 2026-12-16 | NSE Source: nse_mcp / Bulk quotes: 159 |
+| Data As Of | 2026-12-17 | NSE Source: nse_mcp / Bulk quotes: 159 |
 | Model Posture (T+1) | RISK_ON | Eq 100.0% / Gold 0.0% / Liquid 0.0% |
-| MF4 Block 1 (Trend 44%) | -0.506 | EW vs EMA200, EMA126 & Rel Strength vs NIFTYBEES |
-| MF4 Block 2 (Vol/VIX 10%) | 0.214 | 21d downside semivol + India VIX (14.25) |
-| MF4 Block 3 (Breadth 34%) | 0.0 | 59.73% stocks > 50-DMA + Zweig 21d thrust |
-| MF4 Block 4 (DM/Gold 12%) | 0.434 | Daniel-Moskowitz crash flag + Gold 126d risk trend |
-| MF4 Composite (Raw / Smooth) | -0.149 / -0.073 | 8d down / 22d up EWMA; Cautious < -0.10, Defensive < -0.25, Re-enter > +0.18 |
-| TrendGold150 Gate | LIQUIDCASE | GOLDBEES ₹102.36 vs EMA150 ₹116.09 (-11.82%; +/-2% band) |
-| EW Index & 1Y Drawdown | 839.91 (-4.82% DD) | Midcap 150 Index: 22660.1504 (-3.74% DD) |
-| LIQUIDCASE Live Price | ₹117.46 | Overnight liquid ETF sweep destination |
+| MF4 Block 1 (Trend 44%) | -0.496 | EW vs EMA200, EMA126 & Rel Strength vs NIFTYBEES |
+| MF4 Block 2 (Vol/VIX 10%) | 0.256 | 21d downside semivol + India VIX (14.16) |
+| MF4 Block 3 (Breadth 34%) | -0.052 | 58.93% stocks > 50-DMA + Zweig 21d thrust |
+| MF4 Block 4 (DM/Gold 12%) | 0.429 | Daniel-Moskowitz crash flag + Gold 126d risk trend |
+| MF4 Composite (Raw / Smooth) | -0.159 / -0.091 | 8d down / 22d up EWMA; Cautious < -0.10, Defensive < -0.25, Re-enter > +0.18 |
+| TrendGold150 Gate | LIQUIDCASE | GOLDBEES ₹103.04 vs EMA150 ₹115.91 (-11.11%; +/-2% band) |
+| EW Index & 1Y Drawdown | 844.59 (-4.74% DD) | Midcap 150 Index: 22724.0 (-3.46% DD) |
+| LIQUIDCASE Live Price | ₹117.47 | Overnight liquid ETF sweep destination |
 
 ### Recent Historical MF4 Regime Shifts
 | Date | Event | Target Eq% | EW 1Y DD% |
@@ -38,156 +38,155 @@ Disclosure: Personal Quantitative Research & Paper-Trading Sandbox — Not Inves
 ## 2. Current ₹1,00,000 Model Order Calculators (`T+1` Execution)
 | Preset Basket | Stocks | Equity Deployed | Eq% | LIQUIDCASE Units | Liquid Sweep | Uninvested Cash |
 |---|---|---|---|---|---|---|
-| R3_Risk9M_SlotCap_LiqSweep | 30 | ₹86,170.93 | 86.2% | 117 | ₹13,742.82 | ₹86.25 |
-| S3_Sortino9M_SlotCap_LiqSweep | 30 | ₹87,020.53 | 87.0% | 110 | ₹12,920.60 | ₹58.87 |
-| R2_Risk9M_SlotCap_LiqSweep | 30 | ₹86,170.93 | 86.2% | 117 | ₹13,742.82 | ₹86.25 |
-| R2_Risk9M_NoCap | 22 | ₹67,344.23 | 67.3% | 278 | ₹32,653.88 | ₹1.89 |
-| R7_Risk9M_NormZ_SlotCap | 30 | ₹88,324.95 | 88.3% | 99 | ₹11,628.54 | ₹46.51 |
-| F2_SlotCap_LiqSweep | 30 | ₹85,139.78 | 85.1% | 126 | ₹14,799.96 | ₹60.26 |
-| F2_NoCap | 22 | ₹66,219.63 | 66.2% | 287 | ₹33,711.02 | ₹69.35 |
-| F4_12M_NoCap | 23 | ₹67,320.25 | 67.3% | 278 | ₹32,653.88 | ₹25.87 |
+| R3_Risk9M_SlotCap_LiqSweep | 30 | ₹86,783.08 | 86.8% | 112 | ₹13,156.64 | ₹60.28 |
+| S3_Sortino9M_SlotCap_LiqSweep | 30 | ₹88,367.73 | 88.4% | 99 | ₹11,629.53 | ₹2.74 |
+| R2_Risk9M_SlotCap_LiqSweep | 30 | ₹86,783.08 | 86.8% | 112 | ₹13,156.64 | ₹60.28 |
+| R2_Risk9M_NoCap | 22 | ₹67,030.53 | 67.0% | 280 | ₹32,891.60 | ₹77.87 |
+| R7_Risk9M_NormZ_SlotCap | 30 | ₹86,810.94 | 86.8% | 112 | ₹13,156.64 | ₹32.42 |
+| F2_SlotCap_LiqSweep | 30 | ₹84,716.28 | 84.7% | 130 | ₹15,271.10 | ₹12.62 |
+| F2_NoCap | 23 | ₹66,749.83 | 66.8% | 283 | ₹33,244.01 | ₹6.16 |
+| F4_12M_NoCap | 24 | ₹68,516.74 | 68.5% | 268 | ₹31,481.96 | ₹1.30 |
 
 ### R3 Optimal (₹1,00,000 SlotCap + LIQUIDCASE Sweep) Target Orders
 | Rank | Symbol | Bucket | Target Wt | LTP | Target ₹ | Qty | Order Value | Raw 9M% |
 |---|---|---|---|---|---|---|---|---|
-| 1 | LAURUSLABS | Top20 | 4.17% | ₹2,662.00 | ₹4,166.67 | 1 | ₹2,662.00 | 133.88% |
-| 2 | LENSKART | Top20 | 4.17% | ₹720.55 | ₹4,166.67 | 5 | ₹3,602.75 | 60.66% |
-| 3 | AUROPHARMA | Top20 | 4.17% | ₹1,882.00 | ₹4,166.67 | 2 | ₹3,764.00 | 51.20% |
-| 4 | KALYANKJIL | Top20 | 4.17% | ₹702.85 | ₹4,166.67 | 5 | ₹3,514.25 | 86.99% |
-| 5 | BHEL | Top20 | 4.17% | ₹447.05 | ₹4,166.67 | 9 | ₹4,023.45 | 61.85% |
-| 6 | MCX | Top20 | 4.17% | ₹3,955.00 | ₹4,166.67 | 1 | ₹3,955.00 | 57.06% |
-| 7 | ANTHEM | Top20 | 4.17% | ₹1,022.30 | ₹4,166.67 | 4 | ₹4,089.20 | 43.04% |
-| 8 | PAYTM | Top20 | 4.17% | ₹1,650.40 | ₹4,166.67 | 2 | ₹3,300.80 | 59.24% |
-| 9 | MOTILALOFS | Top20 | 4.17% | ₹1,257.10 | ₹4,166.67 | 3 | ₹3,771.30 | 56.07% |
-| 10 | MEESHO | Top20 | 4.17% | ₹261.90 | ₹4,166.67 | 15 | ₹3,928.50 | 62.84% |
-| 11 | GLENMARK | Top20 | 4.17% | ₹3,125.20 | ₹4,166.67 | 1 | ₹3,125.20 | 36.22% |
-| 12 | IPCALAB | Top20 | 4.17% | ₹1,800.10 | ₹4,166.67 | 2 | ₹3,600.20 | 32.14% |
-| 13 | ASTERDM | Top20 | 4.17% | ₹872.85 | ₹4,166.67 | 4 | ₹3,491.40 | 33.79% |
-| 14 | INDHOTEL | Top20 | 4.17% | ₹907.00 | ₹4,166.67 | 4 | ₹3,628.00 | 30.26% |
-| 15 | MAHABANK | Top20 | 4.17% | ₹94.85 | ₹4,166.67 | 43 | ₹4,078.55 | 42.56% |
-| 16 | NYKAA | Top20 | 4.17% | ₹376.10 | ₹4,166.67 | 11 | ₹4,137.10 | 30.28% |
-| 17 | LLOYDSME | Top20 | 4.17% | ₹1,580.00 | ₹4,166.67 | 2 | ₹3,160.00 | 38.69% |
-| 18 | FEDERALBNK | Top20 | 4.17% | ₹344.50 | ₹4,166.67 | 12 | ₹4,134.00 | 26.65% |
-| 19 | MARICO | Top20 | 4.17% | ₹950.10 | ₹4,166.67 | 4 | ₹3,800.40 | 21.93% |
-| 20 | PHOENIXLTD | Top20 | 4.17% | ₹2,293.20 | ₹4,166.67 | 1 | ₹2,293.20 | 27.07% |
-| 21 | MEDANTA | Rank21-30 | 1.67% | ₹1,505.00 | ₹1,666.67 | 1 | ₹1,505.00 | 25.50% |
-| 22 | GROWW | Rank21-30 | 1.67% | ₹235.74 | ₹1,666.67 | 7 | ₹1,650.18 | 32.92% |
-| 23 | JSWINFRA | Rank21-30 | 1.67% | ₹321.85 | ₹1,666.67 | 5 | ₹1,609.25 | 29.63% |
-| 24 | LICHSGFIN | Rank21-30 | 1.67% | ₹561.80 | ₹1,666.67 | 2 | ₹1,123.60 | 19.22% |
-| 25 | KPRMILL | Rank21-30 | 1.67% | ₹1,241.80 | ₹1,666.67 | 1 | ₹1,241.80 | 24.53% |
-| 26 | ABCAPITAL | Rank21-30 | 1.67% | ₹409.05 | ₹1,666.67 | 4 | ₹1,636.20 | 17.47% |
-| 27 | NAM-INDIA | Rank21-30 | 1.67% | ₹1,024.00 | ₹1,666.67 | 1 | ₹1,024.00 | 19.67% |
-| 28 | UNOMINDA | Rank21-30 | 1.67% | ₹1,441.10 | ₹1,666.67 | 1 | ₹1,441.10 | 16.67% |
-| 29 | PETRONET | Rank21-30 | 1.67% | ₹326.30 | ₹1,666.67 | 5 | ₹1,631.50 | 13.98% |
-| 30 | LODHA | Rank21-30 | 1.67% | ₹1,249.00 | ₹1,666.67 | 1 | ₹1,249.00 | 13.45% |
+| 1 | LAURUSLABS | Top20 | 4.17% | ₹2,745.00 | ₹4,166.67 | 1 | ₹2,745.00 | 137.58% |
+| 2 | LENSKART | Top20 | 4.17% | ₹727.50 | ₹4,166.67 | 5 | ₹3,637.50 | 59.30% |
+| 3 | AUROPHARMA | Top20 | 4.17% | ₹1,916.10 | ₹4,166.67 | 2 | ₹3,832.20 | 49.61% |
+| 4 | BHEL | Top20 | 4.17% | ₹455.70 | ₹4,166.67 | 9 | ₹4,101.30 | 57.31% |
+| 5 | PAYTM | Top20 | 4.17% | ₹1,660.80 | ₹4,166.67 | 2 | ₹3,321.60 | 61.32% |
+| 6 | MCX | Top20 | 4.17% | ₹4,053.00 | ₹4,166.67 | 1 | ₹4,053.00 | 52.55% |
+| 7 | MOTILALOFS | Top20 | 4.17% | ₹1,286.70 | ₹4,166.67 | 3 | ₹3,860.10 | 55.23% |
+| 8 | ANTHEM | Top20 | 4.17% | ₹1,037.60 | ₹4,166.67 | 4 | ₹4,150.40 | 37.30% |
+| 9 | MEESHO | Top20 | 4.17% | ₹263.75 | ₹4,166.67 | 15 | ₹3,956.25 | 60.99% |
+| 10 | MAHABANK | Top20 | 4.17% | ₹93.56 | ₹4,166.67 | 44 | ₹4,116.64 | 47.06% |
+| 11 | INDHOTEL | Top20 | 4.17% | ₹892.30 | ₹4,166.67 | 4 | ₹3,569.20 | 30.30% |
+| 12 | KALYANKJIL | Top20 | 4.17% | ₹707.00 | ₹4,166.67 | 5 | ₹3,535.00 | 56.75% |
+| 13 | LLOYDSME | Top20 | 4.17% | ₹1,575.10 | ₹4,166.67 | 2 | ₹3,150.20 | 39.01% |
+| 14 | FEDERALBNK | Top20 | 4.17% | ₹346.00 | ₹4,166.67 | 12 | ₹4,152.00 | 28.05% |
+| 15 | GLENMARK | Top20 | 4.17% | ₹3,291.00 | ₹4,166.67 | 1 | ₹3,291.00 | 32.62% |
+| 16 | NYKAA | Top20 | 4.17% | ₹379.10 | ₹4,166.67 | 10 | ₹3,791.00 | 28.84% |
+| 17 | ASTERDM | Top20 | 4.17% | ₹860.40 | ₹4,166.67 | 4 | ₹3,441.60 | 29.57% |
+| 18 | MARICO | Top20 | 4.17% | ₹957.35 | ₹4,166.67 | 4 | ₹3,829.40 | 22.97% |
+| 19 | IPCALAB | Top20 | 4.17% | ₹1,883.90 | ₹4,166.67 | 2 | ₹3,767.80 | 26.77% |
+| 20 | PHOENIXLTD | Top20 | 4.17% | ₹2,306.00 | ₹4,166.67 | 1 | ₹2,306.00 | 27.52% |
+| 21 | GROWW | Rank21-30 | 1.67% | ₹236.02 | ₹1,666.67 | 7 | ₹1,652.14 | 36.92% |
+| 22 | MEDANTA | Rank21-30 | 1.67% | ₹1,533.50 | ₹1,666.67 | 1 | ₹1,533.50 | 24.45% |
+| 23 | JSWINFRA | Rank21-30 | 1.67% | ₹330.05 | ₹1,666.67 | 5 | ₹1,650.25 | 27.32% |
+| 24 | LICHSGFIN | Rank21-30 | 1.67% | ₹557.25 | ₹1,666.67 | 2 | ₹1,114.50 | 21.26% |
+| 25 | KPRMILL | Rank21-30 | 1.67% | ₹1,258.20 | ₹1,666.67 | 1 | ₹1,258.20 | 24.96% |
+| 26 | NAM-INDIA | Rank21-30 | 1.67% | ₹1,008.40 | ₹1,666.67 | 1 | ₹1,008.40 | 20.51% |
+| 27 | ABCAPITAL | Rank21-30 | 1.67% | ₹406.70 | ₹1,666.67 | 4 | ₹1,626.80 | 16.61% |
+| 28 | UNOMINDA | Rank21-30 | 1.67% | ₹1,414.50 | ₹1,666.67 | 1 | ₹1,414.50 | 15.55% |
+| 29 | PETRONET | Rank21-30 | 1.67% | ₹335.50 | ₹1,666.67 | 4 | ₹1,342.00 | 13.13% |
+| 30 | EXIDEIND | Rank21-30 | 1.67% | ₹393.90 | ₹1,666.67 | 4 | ₹1,575.60 | 12.20% |
 
-## 3. Top-60 Nifty Midcap 150 Momentum Rankings (As of 2026-12-16)
+## 3. Top-60 Nifty Midcap 150 Momentum Rankings (As of 2026-12-17)
 | R3 Rank | S3 Rank | Symbol | LTP | Listed | Risk9M | Sortino9M | Raw 9M% | Raw 12M% | 50-DMA Signal | 50/50 Wt% | 1L SlotCap |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 1 | LAURUSLABS | ₹2,662.00 | 2470d | 3.98 | 6.89 | 133.88% | 126.36% | Hold (>50DMA) | 4.17% | Yes |
-| 2 | 2 | RADICO | ₹4,395.00 | 2470d | 2.19 | 3.86 | 71.43% | 41.21% | Trim (<50DMA) | 4.17% | Skip (>Slot) |
-| 3 | 3 | LENSKART | ₹720.55 | 273d (NEW) | 1.92 | 3.30 | 60.66% | — | Hold (>50DMA) | 4.17% | Yes |
-| 4 | 5 | AUROPHARMA | ₹1,882.00 | 2470d | 1.89 | 3.00 | 51.20% | 60.24% | Hold (>50DMA) | 4.17% | Yes |
-| 5 | 4 | KALYANKJIL | ₹702.85 | 1414d | 1.63 | 3.11 | 86.99% | 38.66% | Hold (>50DMA) | 4.17% | Yes |
-| 6 | 7 | BHEL | ₹447.05 | 2471d | 1.60 | 2.48 | 61.85% | 63.54% | Hold (>50DMA) | 4.17% | Yes |
-| 7 | 9 | MCX | ₹3,955.00 | 2471d | 1.52 | 2.35 | 57.06% | 98.23% | Hold (>50DMA) | 4.17% | Yes |
-| 8 | 6 | ANTHEM | ₹1,022.30 | 348d (NEW) | 1.50 | 2.52 | 43.04% | 34.07% | Hold (>50DMA) | 4.17% | Yes |
-| 9 | 8 | PAYTM | ₹1,650.40 | 1255d | 1.39 | 2.36 | 59.24% | 40.42% | Trim (<50DMA) | 4.17% | Yes |
-| 10 | 10 | MOTILALOFS | ₹1,257.10 | 2471d | 1.37 | 2.29 | 56.07% | 23.12% | Hold (>50DMA) | 4.17% | Yes |
-| 11 | 11 | MEESHO | ₹261.90 | 251d (NEW) | 1.32 | 2.29 | 62.84% | — | Hold (>50DMA) | 4.17% | Yes |
-| 12 | 12 | FLUOROCHEM | ₹5,519.40 | 1775d | 1.28 | 2.17 | 40.82% | 33.57% | Hold (>50DMA) | 4.17% | Skip (>Slot) |
-| 13 | 14 | GLENMARK | ₹3,125.20 | 2471d | 1.20 | 1.86 | 36.22% | 45.49% | Hold (>50DMA) | 4.17% | Yes |
-| 14 | 17 | APARINDS | ₹14,669.00 | 2471d | 1.20 | 1.76 | 56.82% | 79.73% | Trim (<50DMA) | 4.17% | Skip (>Slot) |
-| 15 | 13 | IPCALAB | ₹1,800.10 | 2470d | 1.18 | 1.95 | 32.14% | 42.00% | Trim (<50DMA) | 4.17% | Yes |
-| 16 | 16 | OFSS | ₹9,390.00 | 2471d | 1.17 | 1.80 | 41.09% | 26.89% | Trim (<50DMA) | 4.17% | Skip (>Slot) |
-| 17 | 15 | ASTERDM | ₹872.85 | 2174d | 1.15 | 1.81 | 33.79% | 8.71% | Hold (>50DMA) | 4.17% | Yes |
-| 18 | 20 | INDHOTEL | ₹907.00 | 2471d | 1.13 | 1.70 | 30.26% | 28.74% | Hold (>50DMA) | 4.17% | Yes |
-| 19 | 19 | MAHABANK | ₹94.85 | 2471d | 1.12 | 1.74 | 42.56% | 59.05% | Hold (>50DMA) | 4.17% | Yes |
-| 20 | 18 | NYKAA | ₹376.10 | 1261d | 1.09 | 1.76 | 30.28% | 46.76% | Hold (>50DMA) | 4.17% | Yes |
-| 21 | 21 | LLOYDSME | ₹1,580.00 | 844d | 1.08 | 1.69 | 38.69% | 32.97% | Trim (<50DMA) | 1.67% | Yes |
-| 22 | 23 | FEDERALBNK | ₹344.50 | 2471d | 1.03 | 1.62 | 26.65% | 53.10% | Trim (<50DMA) | 1.67% | Yes |
-| 23 | 22 | MARICO | ₹950.10 | 2471d | 0.96 | 1.68 | 21.93% | 28.98% | Hold (>50DMA) | 1.67% | Yes |
-| 24 | 25 | PHOENIXLTD | ₹2,293.20 | 2470d | 0.91 | 1.43 | 27.07% | 24.34% | Hold (>50DMA) | 1.67% | Yes |
-| 25 | 24 | MANKIND | ₹2,806.00 | 892d | 0.91 | 1.53 | 27.49% | 16.13% | Hold (>50DMA) | 1.67% | Skip (>Slot) |
-| 26 | 26 | MEDANTA | ₹1,505.00 | 1007d | 0.84 | 1.35 | 25.50% | 14.56% | Hold (>50DMA) | 1.67% | Yes |
-| 27 | 27 | GROWW | ₹235.74 | 271d (NEW) | 0.82 | 1.34 | 32.92% | — | Hold (>50DMA) | 1.67% | Yes |
-| 28 | 28 | JSWINFRA | ₹321.85 | 791d | 0.80 | 1.33 | 29.63% | 20.17% | Trim (<50DMA) | 1.67% | Yes |
-| 29 | 30 | COFORGE | ₹2,258.00 | 2471d | 0.73 | 1.17 | 30.32% | 16.05% | Hold (>50DMA) | 1.67% | Skip (>Slot) |
-| 30 | 29 | PIRAMALFIN | ₹1,763.60 | 274d (NEW) | 0.72 | 1.21 | 25.25% | 59.99% | Trim (<50DMA) | 1.67% | Skip (>Slot) |
-| 31 | 31 | AJANTPHARM | ₹3,284.70 | 2470d | 0.71 | 1.11 | 18.88% | 35.86% | Trim (<50DMA) | 0.00% | Skip (>Slot) |
-| 32 | 34 | LICHSGFIN | ₹561.80 | 2471d | 0.63 | 0.94 | 19.22% | 8.13% | Hold (>50DMA) | 0.00% | Yes |
-| 33 | 32 | KPRMILL | ₹1,241.80 | 2471d | 0.61 | 1.08 | 24.53% | 13.65% | Hold (>50DMA) | 0.00% | Yes |
-| 34 | 33 | TATACOMM | ₹1,839.50 | 2471d | 0.59 | 0.99 | 20.26% | 0.97% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
-| 35 | 35 | OBEROIRLTY | ₹1,855.30 | 2471d | 0.57 | 0.86 | 16.14% | -0.59% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
-| 36 | 38 | GVT&D | ₹4,173.00 | 2471d | 0.50 | 0.74 | 22.40% | 41.47% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
-| 37 | 36 | ABCAPITAL | ₹409.05 | 2295d | 0.49 | 0.76 | 17.47% | 20.82% | Hold (>50DMA) | 0.00% | Yes |
-| 38 | 41 | LGEINDIA | ₹1,788.60 | 290d (NEW) | 0.48 | 0.72 | 14.65% | 7.05% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
-| 39 | 39 | NAM-INDIA | ₹1,024.00 | 2251d | 0.47 | 0.74 | 19.67% | 29.56% | Hold (>50DMA) | 0.00% | Yes |
-| 40 | 40 | UNOMINDA | ₹1,441.10 | 2471d | 0.46 | 0.73 | 16.67% | 9.87% | Hold (>50DMA) | 0.00% | Yes |
-| 41 | 42 | PETRONET | ₹326.30 | 2471d | 0.43 | 0.58 | 13.98% | 24.20% | Hold (>50DMA) | 0.00% | Yes |
-| 42 | 37 | LINDEINDIA | ₹6,286.00 | 2470d | 0.42 | 0.76 | 14.19% | 17.77% | Trim (<50DMA) | 0.00% | Skip (>Slot) |
-| 43 | 43 | NH | ₹2,056.70 | 2471d | 0.38 | 0.57 | 10.74% | 4.92% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
-| 44 | 44 | GLAXO | ₹2,817.50 | 2471d | 0.34 | 0.53 | 9.47% | 5.07% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
-| 45 | 47 | BHARATFORG | ₹1,932.20 | 2470d | 0.34 | 0.50 | 10.57% | 30.75% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
-| 46 | 49 | LODHA | ₹1,249.00 | 1401d | 0.32 | 0.47 | 13.45% | -2.41% | Hold (>50DMA) | 0.00% | Yes |
-| 47 | 45 | DIXON | ₹12,507.00 | 2284d | 0.29 | 0.51 | 12.15% | -13.13% | Trim (<50DMA) | 0.00% | Skip (>Slot) |
-| 48 | 46 | EXIDEIND | ₹396.45 | 2471d | 0.29 | 0.50 | 10.40% | -2.68% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
-| 49 | 48 | INDIANB | ₹896.20 | 2471d | 0.29 | 0.47 | 9.37% | 9.03% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
-| 50 | 50 | LTTS | ₹4,497.60 | 2471d | 0.28 | 0.45 | 11.39% | 5.03% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
-| 51 | 51 | JSWENERGY | ₹493.05 | 2471d | 0.28 | 0.43 | 8.84% | -0.80% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
-| 52 | 55 | GODREJPROP | ₹1,911.10 | 2471d | 0.24 | 0.35 | 8.87% | -13.63% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
-| 53 | 54 | 360ONE | ₹1,243.40 | 1791d | 0.24 | 0.36 | 7.23% | 12.04% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
-| 54 | 53 | AIIL | ₹521.55 | 657d | 0.22 | 0.37 | 11.92% | 0.96% | Trim (<50DMA) | 0.00% | Skip (>Slot) |
-| 55 | 56 | UNITDSPR | ₹1,420.00 | 2471d | 0.21 | 0.31 | 5.82% | 2.42% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
-| 56 | 52 | GODREJIND | ₹1,108.40 | 2471d | 0.20 | 0.38 | 9.72% | 1.48% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
-| 57 | 57 | SAIL | ₹154.49 | 2471d | 0.17 | 0.26 | 6.50% | 21.25% | Trim (<50DMA) | 0.00% | Skip (>Slot) |
-| 58 | 58 | PRESTIGE | ₹1,736.70 | 2471d | 0.15 | 0.22 | 5.46% | -5.62% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
-| 59 | 60 | ENDURANCE | ₹2,969.90 | 2471d | 0.13 | 0.21 | 4.07% | -10.88% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
-| 60 | 62 | GMRAIRPORT | ₹93.60 | 2471d | 0.13 | 0.19 | 4.40% | 6.42% | Trim (<50DMA) | 0.00% | Skip (>Slot) |
+| 1 | 1 | LAURUSLABS | ₹2,745.00 | 2471d | 4.06 | 7.08 | 137.58% | 133.89% | Hold (>50DMA) | 4.17% | Yes |
+| 2 | 2 | RADICO | ₹4,422.40 | 2470d | 2.01 | 3.52 | 65.08% | 43.37% | Trim (<50DMA) | 4.17% | Skip (>Slot) |
+| 3 | 3 | LENSKART | ₹727.50 | 274d (NEW) | 1.87 | 3.22 | 59.30% | 83.34% | Hold (>50DMA) | 4.17% | Yes |
+| 4 | 4 | AUROPHARMA | ₹1,916.10 | 2470d | 1.84 | 2.91 | 49.61% | 55.95% | Hold (>50DMA) | 4.17% | Yes |
+| 5 | 6 | BHEL | ₹455.70 | 2471d | 1.49 | 2.30 | 57.31% | 58.05% | Hold (>50DMA) | 4.17% | Yes |
+| 6 | 5 | PAYTM | ₹1,660.80 | 1256d | 1.44 | 2.44 | 61.32% | 43.04% | Trim (<50DMA) | 4.17% | Yes |
+| 7 | 10 | MCX | ₹4,053.00 | 2471d | 1.40 | 2.16 | 52.55% | 94.87% | Hold (>50DMA) | 4.17% | Yes |
+| 8 | 7 | MOTILALOFS | ₹1,286.70 | 2471d | 1.35 | 2.26 | 55.23% | 24.76% | Hold (>50DMA) | 4.17% | Yes |
+| 9 | 9 | ANTHEM | ₹1,037.60 | 349d (NEW) | 1.31 | 2.18 | 37.30% | 31.45% | Hold (>50DMA) | 4.17% | Yes |
+| 10 | 8 | MEESHO | ₹263.75 | 252d (NEW) | 1.28 | 2.22 | 60.99% | — | Hold (>50DMA) | 4.17% | Yes |
+| 11 | 12 | MAHABANK | ₹93.56 | 2471d | 1.23 | 1.93 | 47.06% | 69.70% | Hold (>50DMA) | 4.17% | Yes |
+| 12 | 16 | INDHOTEL | ₹892.30 | 2471d | 1.13 | 1.70 | 30.30% | 28.67% | Hold (>50DMA) | 4.17% | Yes |
+| 13 | 11 | KALYANKJIL | ₹707.00 | 1415d | 1.12 | 2.01 | 56.75% | 34.31% | Hold (>50DMA) | 4.17% | Yes |
+| 14 | 13 | FLUOROCHEM | ₹5,548.20 | 1776d | 1.11 | 1.87 | 35.35% | 33.22% | Hold (>50DMA) | 4.17% | Skip (>Slot) |
+| 15 | 17 | LLOYDSME | ₹1,575.10 | 845d | 1.09 | 1.70 | 39.01% | 32.54% | Trim (<50DMA) | 4.17% | Yes |
+| 16 | 15 | FEDERALBNK | ₹346.00 | 2471d | 1.09 | 1.71 | 28.05% | 53.93% | Trim (<50DMA) | 4.17% | Yes |
+| 17 | 19 | GLENMARK | ₹3,291.00 | 2471d | 1.09 | 1.67 | 32.62% | 43.09% | Hold (>50DMA) | 4.17% | Yes |
+| 18 | 20 | OFSS | ₹9,270.00 | 2471d | 1.07 | 1.64 | 37.84% | 22.55% | Trim (<50DMA) | 4.17% | Skip (>Slot) |
+| 19 | 18 | NYKAA | ₹379.10 | 1262d | 1.04 | 1.67 | 28.84% | 37.26% | Hold (>50DMA) | 4.17% | Yes |
+| 20 | 24 | APARINDS | ₹15,492.00 | 2471d | 1.02 | 1.49 | 48.59% | 71.74% | Hold (>50DMA) | 4.17% | Skip (>Slot) |
+| 21 | 22 | ASTERDM | ₹860.40 | 2175d | 1.01 | 1.57 | 29.57% | 8.73% | Hold (>50DMA) | 1.67% | Yes |
+| 22 | 14 | MARICO | ₹957.35 | 2471d | 1.00 | 1.75 | 22.97% | 29.05% | Hold (>50DMA) | 1.67% | Yes |
+| 23 | 21 | IPCALAB | ₹1,883.90 | 2470d | 0.98 | 1.62 | 26.77% | 36.88% | Hold (>50DMA) | 1.67% | Yes |
+| 24 | 25 | PHOENIXLTD | ₹2,306.00 | 2470d | 0.93 | 1.46 | 27.52% | 26.75% | Hold (>50DMA) | 1.67% | Yes |
+| 25 | 23 | GROWW | ₹236.02 | 272d (NEW) | 0.92 | 1.50 | 36.92% | — | Hold (>50DMA) | 1.67% | Yes |
+| 26 | 26 | MANKIND | ₹2,810.70 | 893d | 0.84 | 1.41 | 25.37% | 16.70% | Hold (>50DMA) | 1.67% | Skip (>Slot) |
+| 27 | 27 | MEDANTA | ₹1,533.50 | 1008d | 0.81 | 1.30 | 24.45% | 22.03% | Hold (>50DMA) | 1.67% | Yes |
+| 28 | 28 | COFORGE | ₹2,258.00 | 2471d | 0.77 | 1.24 | 32.04% | 16.67% | Hold (>50DMA) | 1.67% | Skip (>Slot) |
+| 29 | 29 | JSWINFRA | ₹330.05 | 792d | 0.74 | 1.23 | 27.32% | 22.00% | Trim (<50DMA) | 1.67% | Yes |
+| 30 | 32 | LICHSGFIN | ₹557.25 | 2471d | 0.70 | 1.04 | 21.26% | 11.07% | Trim (<50DMA) | 1.67% | Yes |
+| 31 | 31 | PIRAMALFIN | ₹1,710.20 | 275d (NEW) | 0.65 | 1.08 | 22.66% | 52.08% | Trim (<50DMA) | 0.00% | Skip (>Slot) |
+| 32 | 33 | AJANTPHARM | ₹3,329.70 | 2470d | 0.63 | 0.98 | 16.81% | 32.19% | Trim (<50DMA) | 0.00% | Skip (>Slot) |
+| 33 | 30 | KPRMILL | ₹1,258.20 | 2471d | 0.62 | 1.10 | 24.96% | 17.21% | Hold (>50DMA) | 0.00% | Yes |
+| 34 | 34 | OBEROIRLTY | ₹1,852.00 | 2471d | 0.59 | 0.89 | 16.74% | 2.32% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
+| 35 | 35 | NAM-INDIA | ₹1,008.40 | 2252d | 0.49 | 0.77 | 20.51% | 24.41% | Trim (<50DMA) | 0.00% | Yes |
+| 36 | 37 | ABCAPITAL | ₹406.70 | 2296d | 0.47 | 0.72 | 16.61% | 23.37% | Hold (>50DMA) | 0.00% | Yes |
+| 37 | 36 | TATACOMM | ₹1,805.30 | 2471d | 0.45 | 0.76 | 15.57% | -1.37% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
+| 38 | 38 | UNOMINDA | ₹1,414.50 | 2471d | 0.43 | 0.69 | 15.55% | 5.46% | Hold (>50DMA) | 0.00% | Yes |
+| 39 | 39 | LGEINDIA | ₹1,778.00 | 291d (NEW) | 0.43 | 0.65 | 13.15% | 4.56% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
+| 40 | 42 | PETRONET | ₹335.50 | 2471d | 0.41 | 0.55 | 13.13% | 25.38% | Hold (>50DMA) | 0.00% | Yes |
+| 41 | 41 | GVT&D | ₹4,267.00 | 2471d | 0.39 | 0.57 | 17.32% | 39.81% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
+| 42 | 43 | GLAXO | ₹2,817.60 | 2471d | 0.35 | 0.53 | 9.53% | 8.51% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
+| 43 | 40 | EXIDEIND | ₹393.90 | 2471d | 0.34 | 0.59 | 12.20% | 0.76% | Hold (>50DMA) | 0.00% | Yes |
+| 44 | 45 | NH | ₹2,076.60 | 2471d | 0.33 | 0.51 | 9.52% | 5.49% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
+| 45 | 44 | LINDEINDIA | ₹6,215.50 | 2470d | 0.29 | 0.51 | 9.62% | 18.13% | Trim (<50DMA) | 0.00% | Skip (>Slot) |
+| 46 | 46 | DIXON | ₹12,680.00 | 2285d | 0.27 | 0.47 | 11.35% | -11.95% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
+| 47 | 48 | BHARATFORG | ₹1,932.80 | 2470d | 0.27 | 0.39 | 8.27% | 29.62% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
+| 48 | 52 | LODHA | ₹1,235.00 | 1402d | 0.25 | 0.37 | 10.72% | 0.10% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
+| 49 | 47 | AIIL | ₹510.15 | 658d | 0.25 | 0.43 | 13.81% | 3.87% | Trim (<50DMA) | 0.00% | Skip (>Slot) |
+| 50 | 49 | SAIL | ₹153.95 | 2471d | 0.25 | 0.39 | 9.58% | 20.24% | Trim (<50DMA) | 0.00% | Skip (>Slot) |
+| 51 | 51 | JSWENERGY | ₹495.00 | 2471d | 0.24 | 0.37 | 7.61% | -1.12% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
+| 52 | 50 | LTTS | ₹4,461.90 | 2471d | 0.24 | 0.38 | 9.63% | 4.65% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
+| 53 | 53 | 360ONE | ₹1,263.00 | 1792d | 0.23 | 0.35 | 7.05% | 13.40% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
+| 54 | 55 | GMRAIRPORT | ₹92.90 | 2471d | 0.20 | 0.29 | 6.65% | 9.25% | Trim (<50DMA) | 0.00% | Skip (>Slot) |
+| 55 | 54 | INDIANB | ₹896.40 | 2471d | 0.19 | 0.30 | 5.92% | 9.08% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
+| 56 | 56 | PRESTIGE | ₹1,698.90 | 2471d | 0.18 | 0.26 | 6.57% | -3.26% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
+| 57 | 58 | GODREJPROP | ₹1,860.00 | 2471d | 0.15 | 0.22 | 5.56% | -12.28% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
+| 58 | 57 | ATGL | ₹516.80 | 2005d | 0.12 | 0.22 | 5.83% | -5.47% | Trim (<50DMA) | 0.00% | Skip (>Slot) |
+| 59 | 61 | UNITDSPR | ₹1,405.10 | 2471d | 0.11 | 0.17 | 3.21% | 3.70% | Hold (>50DMA) | 0.00% | Skip (>Slot) |
+| 60 | 60 | BERGEPAINT | ₹439.00 | 2471d | 0.11 | 0.17 | 3.29% | -9.91% | Trim (<50DMA) | 0.00% | Skip (>Slot) |
 
-## 4. Autonomous Paper Trading Bot (`inception=2026-11-27`, `as_of=2026-12-16`)
+## 4. Autonomous Paper Trading Bot (`inception=2026-11-27`, `as_of=2026-12-17`)
 | Account | Label | Start Cap | NAV (Net Tax) | NAV (Pre Def-Tax) | Return% | Alpha vs EW | Allocation | Fees | Held | Next Rebal |
 |---|---|---|---|---|---|---|---|---|---|---|
-| R3_1L_SlotCap | R3 · ₹1L (SlotCap + Sweep) | ₹100,000 | ₹101,753.67 | ₹101,753.67 | 1.75% | 2.23% | 86.9% Eq / 0.0% Gold / 13.0% Liq | ₹149.71 | 31 | 113d |
-| R3_10L_Standard | R3 · ₹10L (Standard) | ₹1,000,000 | ₹1,022,280.94 | ₹1,022,280.94 | 2.23% | 2.71% | 95.4% Eq / 0.0% Gold / 4.6% Liq | ₹1,497.67 | 31 | 113d |
+| R3_1L_SlotCap | R3 · ₹1L (SlotCap + Sweep) | ₹100,000 | ₹102,574.79 | ₹102,574.79 | 2.57% | 2.98% | 87.0% Eq / 0.0% Gold / 12.9% Liq | ₹149.71 | 31 | 112d |
+| R3_10L_Standard | R3 · ₹10L (Standard) | ₹1,000,000 | ₹1,034,525.56 | ₹1,034,525.56 | 3.45% | 3.86% | 95.5% Eq / 0.0% Gold / 4.5% Liq | ₹1,497.67 | 31 | 112d |
 
 ### Open FIFO Positions — `R3_1L_SlotCap` (31)
 | Symbol | Bucket | Qty | Avg Buy | Live | Value | Unrealized P&L | LTCG Timer |
 |---|---|---|---|---|---|---|---|
-| ASTERDM | Top 20 | 5 | ₹756.85 | ₹872.85 | ₹4,364.25 | ₹580.00 (15.33%) | 19d (346d to LTCG) |
-| MEESHO | Top 20 | 16 | ₹258.44 | ₹261.90 | ₹4,190.40 | ₹55.36 (1.34%) | 19d (346d to LTCG) |
-| NYKAA | Top 20 | 11 | ₹350.65 | ₹376.10 | ₹4,137.10 | ₹279.95 (7.26%) | 19d (346d to LTCG) |
-| ANTHEM | Top 20 | 4 | ₹984.15 | ₹1,022.30 | ₹4,089.20 | ₹152.60 (3.88%) | 19d (346d to LTCG) |
-| MAHABANK | Top 20 | 43 | ₹95.73 | ₹94.85 | ₹4,078.55 | ₹-37.84 (-0.92%) | 19d (346d to LTCG) |
-| BHEL | Top 20 | 9 | ₹421.95 | ₹447.05 | ₹4,023.45 | ₹225.90 (5.95%) | 19d (346d to LTCG) |
-| MCX | Top 20 | 1 | ₹3,900.00 | ₹3,955.00 | ₹3,955.00 | ₹55.00 (1.41%) | 19d (346d to LTCG) |
-| PREMIERENE | Top 20 | 5 | ₹811.50 | ₹775.10 | ₹3,875.50 | ₹-182.00 (-4.49%) | 19d (346d to LTCG) |
-| BHARATFORG | Top 20 | 2 | ₹1,771.00 | ₹1,932.20 | ₹3,864.40 | ₹322.40 (9.10%) | 19d (346d to LTCG) |
-| FEDERALBNK | Top 20 | 11 | ₹360.00 | ₹344.50 | ₹3,789.50 | ₹-170.50 (-4.31%) | 19d (346d to LTCG) |
-| AUROPHARMA | Top 20 | 2 | ₹1,791.80 | ₹1,882.00 | ₹3,764.00 | ₹180.40 (5.03%) | 19d (346d to LTCG) |
-| KPRMILL | Top 20 | 3 | ₹1,217.30 | ₹1,241.80 | ₹3,725.40 | ₹73.50 (2.01%) | 19d (346d to LTCG) |
-| INDHOTEL | Top 20 | 4 | ₹884.80 | ₹907.00 | ₹3,628.00 | ₹88.80 (2.51%) | 19d (346d to LTCG) |
-| LENSKART | Top 20 | 5 | ₹718.35 | ₹720.55 | ₹3,602.75 | ₹11.00 (0.31%) | 19d (346d to LTCG) |
-| IPCALAB | Top 20 | 2 | ₹1,782.90 | ₹1,800.10 | ₹3,600.20 | ₹34.40 (0.96%) | 19d (346d to LTCG) |
-| LGEINDIA | Top 20 | 2 | ₹1,770.90 | ₹1,788.60 | ₹3,577.20 | ₹35.40 (1.00%) | 19d (346d to LTCG) |
-| AJANTPHARM | Top 20 | 1 | ₹3,360.60 | ₹3,284.70 | ₹3,284.70 | ₹-75.90 (-2.26%) | 19d (346d to LTCG) |
-| LLOYDSME | Top 20 | 2 | ₹1,556.80 | ₹1,580.00 | ₹3,160.00 | ₹46.40 (1.49%) | 19d (346d to LTCG) |
-| MANKIND | Top 20 | 1 | ₹2,689.40 | ₹2,806.00 | ₹2,806.00 | ₹116.60 (4.34%) | 19d (346d to LTCG) |
-| LAURUSLABS | Top 20 | 1 | ₹2,504.40 | ₹2,662.00 | ₹2,662.00 | ₹157.60 (6.29%) | 19d (346d to LTCG) |
-| GROWW | Ranks 21-30 | 7 | ₹222.41 | ₹235.74 | ₹1,650.18 | ₹93.31 (5.99%) | 19d (346d to LTCG) |
-| PETRONET | Ranks 21-30 | 5 | ₹322.35 | ₹326.30 | ₹1,631.50 | ₹19.75 (1.23%) | 19d (346d to LTCG) |
-| APLAPOLLO | Ranks 21-30 | 1 | ₹1,509.50 | ₹1,589.70 | ₹1,589.70 | ₹80.20 (5.31%) | 19d (346d to LTCG) |
-| SAIL | Ranks 21-30 | 10 | ₹163.95 | ₹154.49 | ₹1,544.90 | ₹-94.60 (-5.77%) | 19d (346d to LTCG) |
-| BHARTIHEXA | Ranks 21-30 | 1 | ₹1,555.20 | ₹1,510.60 | ₹1,510.60 | ₹-44.60 (-2.87%) | 19d (346d to LTCG) |
-| MEDANTA | Ranks 21-30 | 1 | ₹1,473.70 | ₹1,505.00 | ₹1,505.00 | ₹31.30 (2.12%) | 19d (346d to LTCG) |
-| JSWINFRA | Ranks 21-30 | 4 | ₹355.50 | ₹321.85 | ₹1,287.40 | ₹-134.60 (-9.47%) | 19d (346d to LTCG) |
-| OIL | Ranks 21-30 | 3 | ₹433.45 | ₹419.35 | ₹1,258.05 | ₹-42.30 (-3.25%) | 19d (346d to LTCG) |
-| MOTILALOFS | Ranks 21-30 | 1 | ₹1,222.15 | ₹1,257.10 | ₹1,257.10 | ₹34.95 (2.86%) | 19d (346d to LTCG) |
-| NAM-INDIA | Ranks 21-30 | 1 | ₹1,047.00 | ₹1,024.00 | ₹1,024.00 | ₹-23.00 (-2.20%) | 19d (346d to LTCG) |
-| LIQUIDCASE | Defensive | 113 | ₹117.16 | ₹117.46 | ₹13,272.98 | ₹33.90 (0.26%) | 19d (346d to LTCG) |
+| ASTERDM | Top 20 | 5 | ₹756.85 | ₹860.40 | ₹4,302.00 | ₹517.75 (13.68%) | 20d (345d to LTCG) |
+| MEESHO | Top 20 | 16 | ₹258.44 | ₹263.75 | ₹4,220.00 | ₹84.96 (2.05%) | 20d (345d to LTCG) |
+| NYKAA | Top 20 | 11 | ₹350.65 | ₹379.10 | ₹4,170.10 | ₹312.95 (8.11%) | 20d (345d to LTCG) |
+| ANTHEM | Top 20 | 4 | ₹984.15 | ₹1,037.60 | ₹4,150.40 | ₹213.80 (5.43%) | 20d (345d to LTCG) |
+| BHEL | Top 20 | 9 | ₹421.95 | ₹455.70 | ₹4,101.30 | ₹303.75 (8.00%) | 20d (345d to LTCG) |
+| MCX | Top 20 | 1 | ₹3,900.00 | ₹4,053.00 | ₹4,053.00 | ₹153.00 (3.92%) | 20d (345d to LTCG) |
+| MAHABANK | Top 20 | 43 | ₹95.73 | ₹93.56 | ₹4,023.08 | ₹-93.31 (-2.27%) | 20d (345d to LTCG) |
+| PREMIERENE | Top 20 | 5 | ₹811.50 | ₹786.80 | ₹3,934.00 | ₹-123.50 (-3.04%) | 20d (345d to LTCG) |
+| BHARATFORG | Top 20 | 2 | ₹1,771.00 | ₹1,932.80 | ₹3,865.60 | ₹323.60 (9.14%) | 20d (345d to LTCG) |
+| AUROPHARMA | Top 20 | 2 | ₹1,791.80 | ₹1,916.10 | ₹3,832.20 | ₹248.60 (6.94%) | 20d (345d to LTCG) |
+| FEDERALBNK | Top 20 | 11 | ₹360.00 | ₹346.00 | ₹3,806.00 | ₹-154.00 (-3.89%) | 20d (345d to LTCG) |
+| KPRMILL | Top 20 | 3 | ₹1,217.30 | ₹1,258.20 | ₹3,774.60 | ₹122.70 (3.36%) | 20d (345d to LTCG) |
+| IPCALAB | Top 20 | 2 | ₹1,782.90 | ₹1,883.90 | ₹3,767.80 | ₹202.00 (5.66%) | 20d (345d to LTCG) |
+| LENSKART | Top 20 | 5 | ₹718.35 | ₹727.50 | ₹3,637.50 | ₹45.75 (1.27%) | 20d (345d to LTCG) |
+| INDHOTEL | Top 20 | 4 | ₹884.80 | ₹892.30 | ₹3,569.20 | ₹30.00 (0.85%) | 20d (345d to LTCG) |
+| LGEINDIA | Top 20 | 2 | ₹1,770.90 | ₹1,778.00 | ₹3,556.00 | ₹14.20 (0.40%) | 20d (345d to LTCG) |
+| AJANTPHARM | Top 20 | 1 | ₹3,360.60 | ₹3,329.70 | ₹3,329.70 | ₹-30.90 (-0.92%) | 20d (345d to LTCG) |
+| LLOYDSME | Top 20 | 2 | ₹1,556.80 | ₹1,575.10 | ₹3,150.20 | ₹36.60 (1.18%) | 20d (345d to LTCG) |
+| MANKIND | Top 20 | 1 | ₹2,689.40 | ₹2,810.70 | ₹2,810.70 | ₹121.30 (4.51%) | 20d (345d to LTCG) |
+| LAURUSLABS | Top 20 | 1 | ₹2,504.40 | ₹2,745.00 | ₹2,745.00 | ₹240.60 (9.61%) | 20d (345d to LTCG) |
+| PETRONET | Ranks 21-30 | 5 | ₹322.35 | ₹335.50 | ₹1,677.50 | ₹65.75 (4.08%) | 20d (345d to LTCG) |
+| APLAPOLLO | Ranks 21-30 | 1 | ₹1,509.50 | ₹1,670.00 | ₹1,670.00 | ₹160.50 (10.63%) | 20d (345d to LTCG) |
+| GROWW | Ranks 21-30 | 7 | ₹222.41 | ₹236.02 | ₹1,652.14 | ₹95.27 (6.12%) | 20d (345d to LTCG) |
+| SAIL | Ranks 21-30 | 10 | ₹163.95 | ₹153.95 | ₹1,539.50 | ₹-100.00 (-6.10%) | 20d (345d to LTCG) |
+| MEDANTA | Ranks 21-30 | 1 | ₹1,473.70 | ₹1,533.50 | ₹1,533.50 | ₹59.80 (4.06%) | 20d (345d to LTCG) |
+| BHARTIHEXA | Ranks 21-30 | 1 | ₹1,555.20 | ₹1,498.90 | ₹1,498.90 | ₹-56.30 (-3.62%) | 20d (345d to LTCG) |
+| JSWINFRA | Ranks 21-30 | 4 | ₹355.50 | ₹330.05 | ₹1,320.20 | ₹-101.80 (-7.16%) | 20d (345d to LTCG) |
+| MOTILALOFS | Ranks 21-30 | 1 | ₹1,222.15 | ₹1,286.70 | ₹1,286.70 | ₹64.55 (5.28%) | 20d (345d to LTCG) |
+| OIL | Ranks 21-30 | 3 | ₹433.45 | ₹423.60 | ₹1,270.80 | ₹-29.55 (-2.27%) | 20d (345d to LTCG) |
+| NAM-INDIA | Ranks 21-30 | 1 | ₹1,047.00 | ₹1,008.40 | ₹1,008.40 | ₹-38.60 (-3.69%) | 20d (345d to LTCG) |
+| LIQUIDCASE | Defensive | 113 | ₹117.16 | ₹117.47 | ₹13,274.11 | ₹35.03 (0.26%) | 20d (345d to LTCG) |
 
 ### Recent Bot Decisions — `R3_1L_SlotCap`
-- `2026-12-03` **HOLD_CHECK**: Hold RISK_ON (100% Eq); MF4 smooth +0.01; next rebalance in 122 trading days; defensive=LIQUIDCASE.
 - `2026-12-04` **HOLD_CHECK**: Hold RISK_ON (100% Eq); MF4 smooth +0.02; next rebalance in 121 trading days; defensive=LIQUIDCASE.
 - `2026-12-07` **HOLD_CHECK**: Hold RISK_ON (100% Eq); MF4 smooth +0.01; next rebalance in 120 trading days; defensive=LIQUIDCASE.
 - `2026-12-08` **HOLD_CHECK**: Hold RISK_ON (100% Eq); MF4 smooth +0.01; next rebalance in 119 trading days; defensive=LIQUIDCASE.
@@ -197,44 +196,44 @@ Disclosure: Personal Quantitative Research & Paper-Trading Sandbox — Not Inves
 - `2026-12-14` **HOLD_CHECK**: Hold RISK_ON (100% Eq); MF4 smooth -0.02; next rebalance in 115 trading days; defensive=LIQUIDCASE.
 - `2026-12-15` **HOLD_CHECK**: Hold RISK_ON (100% Eq); MF4 smooth -0.04; next rebalance in 114 trading days; defensive=LIQUIDCASE.
 - `2026-12-16` **HOLD_CHECK**: Hold RISK_ON (100% Eq); MF4 smooth -0.05; next rebalance in 113 trading days; defensive=LIQUIDCASE.
+- `2026-12-17` **HOLD_CHECK**: Hold RISK_ON (100% Eq); MF4 smooth -0.07; next rebalance in 112 trading days; defensive=LIQUIDCASE.
 
 ### Open FIFO Positions — `R3_10L_Standard` (31)
 | Symbol | Bucket | Qty | Avg Buy | Live | Value | Unrealized P&L | LTCG Timer |
 |---|---|---|---|---|---|---|---|
-| BHARATFORG | Top 20 | 23 | ₹1,771.00 | ₹1,932.20 | ₹44,440.60 | ₹3,707.60 (9.10%) | 19d (346d to LTCG) |
-| NYKAA | Top 20 | 118 | ₹350.65 | ₹376.10 | ₹44,379.80 | ₹3,003.10 (7.26%) | 19d (346d to LTCG) |
-| FLUOROCHEM | Top 20 | 8 | ₹4,824.50 | ₹5,519.40 | ₹44,155.20 | ₹5,559.20 (14.40%) | 19d (346d to LTCG) |
-| BHEL | Top 20 | 98 | ₹421.95 | ₹447.05 | ₹43,810.90 | ₹2,459.80 (5.95%) | 19d (346d to LTCG) |
-| AUROPHARMA | Top 20 | 23 | ₹1,791.80 | ₹1,882.00 | ₹43,286.00 | ₹2,074.60 (5.03%) | 19d (346d to LTCG) |
-| ANTHEM | Top 20 | 42 | ₹984.15 | ₹1,022.30 | ₹42,936.60 | ₹1,602.30 (3.88%) | 19d (346d to LTCG) |
-| INDHOTEL | Top 20 | 47 | ₹884.80 | ₹907.00 | ₹42,629.00 | ₹1,043.40 (2.51%) | 19d (346d to LTCG) |
-| LAURUSLABS | Top 20 | 16 | ₹2,504.40 | ₹2,662.00 | ₹42,592.00 | ₹2,521.60 (6.29%) | 19d (346d to LTCG) |
-| MEESHO | Top 20 | 160 | ₹258.44 | ₹261.90 | ₹41,904.00 | ₹553.60 (1.34%) | 19d (346d to LTCG) |
-| IPCALAB | Top 20 | 23 | ₹1,782.90 | ₹1,800.10 | ₹41,402.30 | ₹395.60 (0.96%) | 19d (346d to LTCG) |
-| LGEINDIA | Top 20 | 23 | ₹1,770.90 | ₹1,788.60 | ₹41,137.80 | ₹407.10 (1.00%) | 19d (346d to LTCG) |
-| LLOYDSME | Top 20 | 26 | ₹1,556.80 | ₹1,580.00 | ₹41,080.00 | ₹603.20 (1.49%) | 19d (346d to LTCG) |
-| LENSKART | Top 20 | 57 | ₹718.35 | ₹720.55 | ₹41,071.35 | ₹125.40 (0.31%) | 19d (346d to LTCG) |
-| FEDERALBNK | Top 20 | 115 | ₹360.00 | ₹344.50 | ₹39,617.50 | ₹-1,782.50 (-4.31%) | 19d (346d to LTCG) |
-| MCX | Top 20 | 10 | ₹3,900.00 | ₹3,955.00 | ₹39,550.00 | ₹550.00 (1.41%) | 19d (346d to LTCG) |
-| AJANTPHARM | Top 20 | 12 | ₹3,360.60 | ₹3,284.70 | ₹39,416.40 | ₹-910.80 (-2.26%) | 19d (346d to LTCG) |
-| OFSS | Top 20 | 4 | ₹9,250.00 | ₹9,390.00 | ₹37,560.00 | ₹560.00 (1.51%) | 19d (346d to LTCG) |
-| GVT&D | Top 20 | 9 | ₹4,263.00 | ₹4,173.00 | ₹37,557.00 | ₹-810.00 (-2.11%) | 19d (346d to LTCG) |
-| RADICO | Top 20 | 8 | ₹4,646.60 | ₹4,395.00 | ₹35,160.00 | ₹-2,012.80 (-5.41%) | 19d (346d to LTCG) |
-| APARINDS | Top 20 | 2 | ₹14,160.00 | ₹14,669.00 | ₹29,338.00 | ₹1,018.00 (3.59%) | 19d (346d to LTCG) |
-| ASTERDM | Ranks 21-30 | 21 | ₹756.85 | ₹872.85 | ₹18,329.85 | ₹2,436.00 (15.33%) | 19d (346d to LTCG) |
-| APLAPOLLO | Ranks 21-30 | 11 | ₹1,509.50 | ₹1,589.70 | ₹17,486.70 | ₹882.20 (5.31%) | 19d (346d to LTCG) |
-| MANKIND | Ranks 21-30 | 6 | ₹2,689.40 | ₹2,806.00 | ₹16,836.00 | ₹699.60 (4.34%) | 19d (346d to LTCG) |
-| MAHABANK | Ranks 21-30 | 173 | ₹95.73 | ₹94.85 | ₹16,409.05 | ₹-152.24 (-0.92%) | 19d (346d to LTCG) |
-| MOTILALOFS | Ranks 21-30 | 13 | ₹1,222.15 | ₹1,257.10 | ₹16,342.30 | ₹454.35 (2.86%) | 19d (346d to LTCG) |
-| KPRMILL | Ranks 21-30 | 13 | ₹1,217.30 | ₹1,241.80 | ₹16,143.40 | ₹318.50 (2.01%) | 19d (346d to LTCG) |
-| GLENMARK | Ranks 21-30 | 5 | ₹2,834.90 | ₹3,125.20 | ₹15,626.00 | ₹1,451.50 (10.24%) | 19d (346d to LTCG) |
-| PREMIERENE | Ranks 21-30 | 20 | ₹811.50 | ₹775.10 | ₹15,502.00 | ₹-728.00 (-4.49%) | 19d (346d to LTCG) |
-| PAYTM | Ranks 21-30 | 9 | ₹1,741.90 | ₹1,650.40 | ₹14,853.60 | ₹-823.50 (-5.25%) | 19d (346d to LTCG) |
-| JSWINFRA | Ranks 21-30 | 46 | ₹355.50 | ₹321.85 | ₹14,805.10 | ₹-1,547.90 (-9.47%) | 19d (346d to LTCG) |
-| LIQUIDCASE | Defensive | 399 | ₹117.16 | ₹117.46 | ₹46,866.54 | ₹119.70 (0.26%) | 19d (346d to LTCG) |
+| NYKAA | Top 20 | 118 | ₹350.65 | ₹379.10 | ₹44,733.80 | ₹3,357.10 (8.11%) | 20d (345d to LTCG) |
+| BHEL | Top 20 | 98 | ₹421.95 | ₹455.70 | ₹44,658.60 | ₹3,307.50 (8.00%) | 20d (345d to LTCG) |
+| BHARATFORG | Top 20 | 23 | ₹1,771.00 | ₹1,932.80 | ₹44,454.40 | ₹3,721.40 (9.14%) | 20d (345d to LTCG) |
+| FLUOROCHEM | Top 20 | 8 | ₹4,824.50 | ₹5,548.20 | ₹44,385.60 | ₹5,789.60 (15.00%) | 20d (345d to LTCG) |
+| AUROPHARMA | Top 20 | 23 | ₹1,791.80 | ₹1,916.10 | ₹44,070.30 | ₹2,858.90 (6.94%) | 20d (345d to LTCG) |
+| LAURUSLABS | Top 20 | 16 | ₹2,504.40 | ₹2,745.00 | ₹43,920.00 | ₹3,849.60 (9.61%) | 20d (345d to LTCG) |
+| ANTHEM | Top 20 | 42 | ₹984.15 | ₹1,037.60 | ₹43,579.20 | ₹2,244.90 (5.43%) | 20d (345d to LTCG) |
+| IPCALAB | Top 20 | 23 | ₹1,782.90 | ₹1,883.90 | ₹43,329.70 | ₹2,323.00 (5.66%) | 20d (345d to LTCG) |
+| MEESHO | Top 20 | 160 | ₹258.44 | ₹263.75 | ₹42,200.00 | ₹849.60 (2.05%) | 20d (345d to LTCG) |
+| INDHOTEL | Top 20 | 47 | ₹884.80 | ₹892.30 | ₹41,938.10 | ₹352.50 (0.85%) | 20d (345d to LTCG) |
+| LENSKART | Top 20 | 57 | ₹718.35 | ₹727.50 | ₹41,467.50 | ₹521.55 (1.27%) | 20d (345d to LTCG) |
+| LLOYDSME | Top 20 | 26 | ₹1,556.80 | ₹1,575.10 | ₹40,952.60 | ₹475.80 (1.18%) | 20d (345d to LTCG) |
+| LGEINDIA | Top 20 | 23 | ₹1,770.90 | ₹1,778.00 | ₹40,894.00 | ₹163.30 (0.40%) | 20d (345d to LTCG) |
+| MCX | Top 20 | 10 | ₹3,900.00 | ₹4,053.00 | ₹40,530.00 | ₹1,530.00 (3.92%) | 20d (345d to LTCG) |
+| AJANTPHARM | Top 20 | 12 | ₹3,360.60 | ₹3,329.70 | ₹39,956.40 | ₹-370.80 (-0.92%) | 20d (345d to LTCG) |
+| FEDERALBNK | Top 20 | 115 | ₹360.00 | ₹346.00 | ₹39,790.00 | ₹-1,610.00 (-3.89%) | 20d (345d to LTCG) |
+| GVT&D | Top 20 | 9 | ₹4,263.00 | ₹4,267.00 | ₹38,403.00 | ₹36.00 (0.09%) | 20d (345d to LTCG) |
+| OFSS | Top 20 | 4 | ₹9,250.00 | ₹9,270.00 | ₹37,080.00 | ₹80.00 (0.22%) | 20d (345d to LTCG) |
+| RADICO | Top 20 | 8 | ₹4,646.60 | ₹4,422.40 | ₹35,379.20 | ₹-1,793.60 (-4.83%) | 20d (345d to LTCG) |
+| APARINDS | Top 20 | 2 | ₹14,160.00 | ₹15,492.00 | ₹30,984.00 | ₹2,664.00 (9.41%) | 20d (345d to LTCG) |
+| APLAPOLLO | Ranks 21-30 | 11 | ₹1,509.50 | ₹1,670.00 | ₹18,370.00 | ₹1,765.50 (10.63%) | 20d (345d to LTCG) |
+| ASTERDM | Ranks 21-30 | 21 | ₹756.85 | ₹860.40 | ₹18,068.40 | ₹2,174.55 (13.68%) | 20d (345d to LTCG) |
+| MANKIND | Ranks 21-30 | 6 | ₹2,689.40 | ₹2,810.70 | ₹16,864.20 | ₹727.80 (4.51%) | 20d (345d to LTCG) |
+| MOTILALOFS | Ranks 21-30 | 13 | ₹1,222.15 | ₹1,286.70 | ₹16,727.10 | ₹839.15 (5.28%) | 20d (345d to LTCG) |
+| GLENMARK | Ranks 21-30 | 5 | ₹2,834.90 | ₹3,291.00 | ₹16,455.00 | ₹2,280.50 (16.09%) | 20d (345d to LTCG) |
+| KPRMILL | Ranks 21-30 | 13 | ₹1,217.30 | ₹1,258.20 | ₹16,356.60 | ₹531.70 (3.36%) | 20d (345d to LTCG) |
+| MAHABANK | Ranks 21-30 | 173 | ₹95.73 | ₹93.56 | ₹16,185.88 | ₹-375.41 (-2.27%) | 20d (345d to LTCG) |
+| PREMIERENE | Ranks 21-30 | 20 | ₹811.50 | ₹786.80 | ₹15,736.00 | ₹-494.00 (-3.04%) | 20d (345d to LTCG) |
+| JSWINFRA | Ranks 21-30 | 46 | ₹355.50 | ₹330.05 | ₹15,182.30 | ₹-1,170.70 (-7.16%) | 20d (345d to LTCG) |
+| PAYTM | Ranks 21-30 | 9 | ₹1,741.90 | ₹1,660.80 | ₹14,947.20 | ₹-729.90 (-4.66%) | 20d (345d to LTCG) |
+| LIQUIDCASE | Defensive | 399 | ₹117.16 | ₹117.47 | ₹46,870.53 | ₹123.69 (0.26%) | 20d (345d to LTCG) |
 
 ### Recent Bot Decisions — `R3_10L_Standard`
-- `2026-12-03` **HOLD_CHECK**: Hold RISK_ON (100% Eq); MF4 smooth +0.01; next rebalance in 122 trading days; defensive=LIQUIDCASE.
 - `2026-12-04` **HOLD_CHECK**: Hold RISK_ON (100% Eq); MF4 smooth +0.02; next rebalance in 121 trading days; defensive=LIQUIDCASE.
 - `2026-12-07` **HOLD_CHECK**: Hold RISK_ON (100% Eq); MF4 smooth +0.01; next rebalance in 120 trading days; defensive=LIQUIDCASE.
 - `2026-12-08` **HOLD_CHECK**: Hold RISK_ON (100% Eq); MF4 smooth +0.01; next rebalance in 119 trading days; defensive=LIQUIDCASE.
@@ -244,6 +243,7 @@ Disclosure: Personal Quantitative Research & Paper-Trading Sandbox — Not Inves
 - `2026-12-14` **HOLD_CHECK**: Hold RISK_ON (100% Eq); MF4 smooth -0.02; next rebalance in 115 trading days; defensive=LIQUIDCASE.
 - `2026-12-15` **HOLD_CHECK**: Hold RISK_ON (100% Eq); MF4 smooth -0.04; next rebalance in 114 trading days; defensive=LIQUIDCASE.
 - `2026-12-16` **HOLD_CHECK**: Hold RISK_ON (100% Eq); MF4 smooth -0.05; next rebalance in 113 trading days; defensive=LIQUIDCASE.
+- `2026-12-17` **HOLD_CHECK**: Hold RISK_ON (100% Eq); MF4 smooth -0.07; next rebalance in 112 trading days; defensive=LIQUIDCASE.
 
 ## 5. Verified 16-Year Zero-Survivorship PIT Verification (`2011-01-03` to `2026-11-26`, Net Sec 50AA + `15/35 bps`)
 | ID | Strategy / Benchmark | P1 11-16 | P2 16-21 | P3 21-26 (Post-Sel) | 16Y CAGR | 16Y MaxDD | Calmar | Sharpe |
@@ -274,28 +274,27 @@ Disclosure: Personal Quantitative Research & Paper-Trading Sandbox — Not Inves
 ## 6. Live Synchronized Current-Constituent Panel (`2018-01-02` to current, Survivorship-Biased Disclosure)
 | Scenario | End Value (₹1L Start) | CAGR% | MaxDD% | Calmar | Sharpe | Avg Eq% | Turnover% | Total Tax |
 |---|---|---|---|---|---|---|---|---|
-| R3 Optimal MF (Net Sec 50AA + 35 bps Risk-Off) | ₹884,439 | 27.59% | -25.65% | 1.08 | 1.20 | 69.4% | 378.9% | ₹198,829 |
-| R3 Staggered 2-Tranche 6M (50% Every 3M) | ₹809,532 | 26.33% | -21.62% | 1.22 | 1.16 | 69.4% | 392.9% | ₹202,661 |
-| R3 Stress Test (30 bps / 2x Friction) | ₹779,408 | 25.82% | -29.22% | 0.88 | 1.09 | 69.4% | 379.1% | ₹180,121 |
-| R3 Comparison (Pre-Def-Tax Toggle Off) | ₹1,104,990 | 30.80% | -22.92% | 1.34 | 1.38 | 69.4% | 378.3% | ₹83,969 |
-| R3 Discrete ₹1L SlotCap (2018-26 Luck Caveat) | ₹886,303 | 27.62% | -24.75% | 1.12 | 1.22 | 65.7% | 379.6% | ₹202,691 |
-| S3 Runner-Up (₹1L SlotCap) | ₹904,515 | 27.91% | -24.70% | 1.13 | 1.24 | 65.7% | 383.2% | ₹208,505 |
-| S3 Sortino MF (Frac) | ₹915,980 | 28.09% | -24.36% | 1.15 | 1.23 | 69.4% | 382.3% | ₹209,032 |
-| R7 Concentrated NormZ | ₹832,966 | 26.74% | -27.67% | 0.97 | 1.10 | 90.4% | 198.3% | ₹58,719 |
-| R2 Simple DD15 (Frac) | ₹771,103 | 25.65% | -26.39% | 0.97 | 1.07 | 90.3% | 193.9% | ₹58,104 |
-| R2 Simple DD15 (₹1L SlotCap) | ₹739,731 | 25.07% | -26.80% | 0.94 | 1.07 | 85.4% | 190.9% | ₹58,218 |
-| F2 Legacy V1 (Frac) | ₹678,970 | 23.88% | -25.26% | 0.95 | 0.97 | 86.1% | 253.6% | ₹58,858 |
-| F4 Large Cap 12M | ₹956,867 | 28.71% | -28.61% | 1.00 | 1.23 | 81.5% | 148.3% | ₹55,580 |
-| Baseline Unhedged 9M | ₹885,206 | 27.60% | -37.85% | 0.73 | 1.01 | 100.0% | 114.1% | ₹37,294 |
-| Benchmark: Current Universe EW (Biased 2018-26) | ₹567,479 | 21.40% | -36.97% | 0.58 | 0.86 | — | 0.0% | ₹0 |
-| Benchmark: Official Nifty Midcap 150 (2019-26) | ₹362,177 | 17.64% | -38.67% | 0.46 | 0.63 | — | 0.0% | ₹0 |
-| Defensive Gate ETF | ₹342,983 | 14.76% | -24.44% | 0.60 | 0.53 | — | 0.0% | ₹0 |
-| Defensive 50/50 | ₹255,349 | 11.04% | -14.86% | 0.74 | 0.57 | — | 0.0% | ₹0 |
+| R3 Optimal MF (Net Sec 50AA + 35 bps Risk-Off) | ₹896,111 | 27.77% | -25.46% | 1.09 | 1.21 | 69.4% | 378.8% | ₹199,369 |
+| R3 Staggered 2-Tranche 6M (50% Every 3M) | ₹822,224 | 26.54% | -21.62% | 1.23 | 1.18 | 69.4% | 392.7% | ₹203,625 |
+| R3 Stress Test (30 bps / 2x Friction) | ₹789,738 | 26.00% | -29.04% | 0.90 | 1.10 | 69.4% | 378.9% | ₹180,576 |
+| R3 Comparison (Pre-Def-Tax Toggle Off) | ₹1,119,577 | 30.98% | -22.73% | 1.36 | 1.39 | 69.4% | 378.2% | ₹84,228 |
+| R3 Discrete ₹1L SlotCap (2018-26 Luck Caveat) | ₹896,852 | 27.78% | -24.59% | 1.13 | 1.23 | 65.7% | 379.5% | ₹203,231 |
+| S3 Runner-Up (₹1L SlotCap) | ₹913,809 | 28.04% | -24.53% | 1.14 | 1.25 | 65.7% | 383.1% | ₹208,621 |
+| S3 Sortino MF (Frac) | ₹928,026 | 28.27% | -24.16% | 1.17 | 1.24 | 69.4% | 382.1% | ₹209,584 |
+| R7 Concentrated NormZ | ₹843,245 | 26.90% | -27.67% | 0.97 | 1.11 | 90.4% | 198.3% | ₹58,719 |
+| R2 Simple DD15 (Frac) | ₹779,588 | 25.79% | -26.39% | 0.98 | 1.08 | 90.3% | 193.8% | ₹58,103 |
+| R2 Simple DD15 (₹1L SlotCap) | ₹746,824 | 25.19% | -26.80% | 0.94 | 1.07 | 85.5% | 190.8% | ₹58,217 |
+| F2 Legacy V1 (Frac) | ₹686,326 | 24.02% | -25.26% | 0.95 | 0.98 | 86.1% | 253.5% | ₹58,858 |
+| F4 Large Cap 12M | ₹961,203 | 28.77% | -28.61% | 1.01 | 1.23 | 81.5% | 148.3% | ₹55,580 |
+| Baseline Unhedged 9M | ₹895,227 | 27.75% | -37.85% | 0.73 | 1.01 | 100.0% | 114.1% | ₹37,294 |
+| Benchmark: Current Universe EW (Biased 2018-26) | ₹567,910 | 21.40% | -36.97% | 0.58 | 0.86 | — | 0.0% | ₹0 |
+| Benchmark: Official Nifty Midcap 150 (2019-26) | ₹363,198 | 17.68% | -38.67% | 0.46 | 0.63 | — | 0.0% | ₹0 |
+| Defensive Gate ETF | ₹343,012 | 14.76% | -24.44% | 0.60 | 0.53 | — | 0.0% | ₹0 |
+| Defensive 50/50 | ₹256,208 | 11.08% | -14.86% | 0.75 | 0.58 | — | 0.0% | ₹0 |
 
-## 7. Forward Tape Trailing Daily Signals (2026-12-03 to 2026-12-16)
+## 7. Forward Tape Trailing Daily Signals (2026-12-04 to 2026-12-17)
 | Date | MF4 Posture | Target Eq% | Def ETF | EW Index |
 |---|---|---|---|---|
-| 2026-12-03 | RISK_ON | 100% | LIQUIDCASE | 850.03 |
 | 2026-12-04 | RISK_ON | 100% | LIQUIDCASE | 848.26 |
 | 2026-12-07 | RISK_ON | 100% | LIQUIDCASE | 846.82 |
 | 2026-12-08 | RISK_ON | 100% | LIQUIDCASE | 840.64 |
@@ -305,6 +304,7 @@ Disclosure: Personal Quantitative Research & Paper-Trading Sandbox — Not Inves
 | 2026-12-14 | RISK_ON | 100% | LIQUIDCASE | 846.93 |
 | 2026-12-15 | RISK_ON | 100% | LIQUIDCASE | 845.52 |
 | 2026-12-16 | RISK_ON | 100% | LIQUIDCASE | 839.91 |
+| 2026-12-17 | RISK_ON | 100% | LIQUIDCASE | 844.59 |
 
 ## 8. Canonical Documentation & Raw Endpoints
 - Full Math Specification (Markdown): https://raw.githubusercontent.com/HarjasChadha/midcap-momentum-index/main/MATHEMATICAL_SPECIFICATION.md
